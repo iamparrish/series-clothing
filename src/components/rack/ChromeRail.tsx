@@ -25,12 +25,20 @@ export default function ChromeRail({
   const halfSpan = Math.max(1.8, visibleSpan / 2);
   const railScaleX = Math.max(0.001, Math.min(1, revealProgress));
   const focusLightRef = useRef<THREE.PointLight>(null);
+  const floorHaloRef = useRef<THREE.Mesh>(null);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
     if (focusLightRef.current) {
       focusLightRef.current.position.x = THREE.MathUtils.lerp(
         focusLightRef.current.position.x,
+        spotlightX,
+        1 - Math.exp(-8 * delta)
+      );
+    }
+    if (floorHaloRef.current) {
+      floorHaloRef.current.position.x = THREE.MathUtils.lerp(
+        floorHaloRef.current.position.x,
         spotlightX,
         1 - Math.exp(-8 * delta)
       );
@@ -127,7 +135,7 @@ export default function ChromeRail({
             <cylinderGeometry args={[0.013, 0.013, halfSpan * 1.65, 14]} />
             <meshStandardMaterial color="#432F2E" metalness={0.55} roughness={0.35} />
           </mesh>
-          {/* Left & Right Accent Spot Cans */}
+          {/* Left & Right Accent Spot Cans with Subtle Volumetric Light Cones */}
           {[-halfSpan * 0.55, 0, halfSpan * 0.55].map((lx, i) => (
             <group key={i} position={[lx, -0.05, 0]}>
               <mesh rotation={[0.35, 0, 0]}>
@@ -137,6 +145,16 @@ export default function ChromeRail({
               <mesh position={[0, -0.048, 0.015]} rotation={[0.35, 0, 0]}>
                 <circleGeometry args={[0.032, 14]} />
                 <meshBasicMaterial color="#FEEFB8" />
+              </mesh>
+              <mesh position={[0, -1.35, -0.25]} rotation={[0.14, 0, 0]}>
+                <coneGeometry args={[0.92, 2.6, 20, 1, true]} />
+                <meshBasicMaterial
+                  color="#FEEFB8"
+                  transparent
+                  opacity={0.045}
+                  depthWrite={false}
+                  side={THREE.DoubleSide}
+                />
               </mesh>
             </group>
           ))}
@@ -194,6 +212,12 @@ export default function ChromeRail({
         <mesh position={[0, floorY + 0.004, -1.3]}>
           <boxGeometry args={[halfSpan * 2.5, 0.008, 0.015]} />
           <meshStandardMaterial color={isDarkTheme ? "#FEEFB8" : "#432F2E"} opacity={0.4} transparent />
+        </mesh>
+
+        {/* Active Garment Floor Spotlight Ring */}
+        <mesh ref={floorHaloRef} position={[0, floorY + 0.006, 0.08]} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[0.38, 0.52, 32]} />
+          <meshBasicMaterial color="#FEEFB8" transparent opacity={0.35} depthWrite={false} />
         </mesh>
       </group>
 

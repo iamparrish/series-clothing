@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useFrame, ThreeEvent } from "@react-three/fiber";
 import type { Product } from "@/types/store";
-import { getSharedGarmentGeometry, getSharedHangerGeometry } from "./rackGeometry";
+import { createCurvedGarmentGeometry, getSharedHangerGeometry } from "./rackGeometry";
 
 interface GarmentMeshProps {
   product: Product;
@@ -21,7 +21,7 @@ interface GarmentMeshProps {
   inspectZoom: number;
   showingBack: boolean;
   modalCentered?: boolean;
-  visibleLimitX: number; // Half-width of visible rack rail
+  visibleLimitX: number;
   onHoverChange: (index: number | null) => void;
   onSelect: (product: Product) => void;
 }
@@ -57,8 +57,7 @@ export default function GarmentMesh({
   const isHovered = hoveredIndex === index && !isAnySelected;
 
   const distFromCenter = Math.abs(baseX - rackOffset);
-  // Load cutout texture lazily only when within active window or selected
-  const shouldLoadTexture = isSelected || modalCentered || distFromCenter < visibleLimitX + 4.2;
+  const shouldLoadTexture = isSelected || modalCentered || distFromCenter < visibleLimitX + 4.5;
 
   useEffect(() => {
     if (!shouldLoadTexture || frontTexture) return;
@@ -72,7 +71,10 @@ export default function GarmentMesh({
           return;
         }
         tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 4;
+        tex.anisotropy = 16;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.magFilter = THREE.LinearFilter;
+        tex.generateMipmaps = true;
         tex.needsUpdate = true;
         setFrontTexture(tex);
       },
@@ -82,6 +84,7 @@ export default function GarmentMesh({
           loader.load(product.images[0].local, (fallbackTex) => {
             if (!active) return;
             fallbackTex.colorSpace = THREE.SRGBColorSpace;
+            fallbackTex.anisotropy = 8;
             setFrontTexture(fallbackTex);
           });
         }
@@ -102,7 +105,9 @@ export default function GarmentMesh({
         return;
       }
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
+      tex.anisotropy = 16;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
       setBackTexture(tex);
     });
     return () => {
@@ -110,8 +115,14 @@ export default function GarmentMesh({
     };
   }, [isSelected, product.hasRealBackView, product.backImage, backTexture]);
 
-  const geometry = useMemo(() => getSharedGarmentGeometry(), []);
+  const { geometry, baseZ } = useMemo(() => createCurvedGarmentGeometry(), []);
   const hangerGeo = useMemo(() => getSharedHangerGeometry(), []);
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+    };
+  }, [geometry]);
 
   const swingState = useRef({ angle: 0, velocity: 0 });
   const currentPos = useRef(new THREE.Vector3(baseX, 1.48, 0));
@@ -133,28 +144,27 @@ export default function GarmentMesh({
       }
     }
 
-    const staggerDelay = Math.min(0.65, index * 0.055);
-    const localDrop = Math.max(0, Math.min(1, (dropProgress - staggerDelay) / 0.35));
-    const dropOffsetY = reducedMotion ? 0 : (1 - localDrop) * 1.15;
+    const staggerDelay = Math.min(0.6, (index % 8) * 0.06);
+    const localDrop = Math.max(0, Math.min(1, (dropProgress - staggerDelay) / 0.4));
+    const dropOffsetY = reducedMotion ? 0 : (1 - localDrop) * 0.95;
 
     const relX = baseX - rackOffset;
-    // Slight gentle perspective depth & inward showroom angle across the rail
     const isCentered = Math.abs(relX) < 0.72 && !isAnySelected;
 
     let targetX = relX + neighborPush;
-    let targetY = 1.48 + dropOffsetY;
-    let targetZ = isHovered ? 0.44 : isCentered ? 0.14 : -Math.min(0.22, Math.abs(relX) * 0.045);
-    let targetScale = (isHovered ? 1.08 : isCentered ? 1.03 : 0.98) * garmentScaleBase;
+    let targetY = 1.48 + dropOffsetY + (isHovered ? 0.04 : 0);
+    let targetZ = isHovered ? 0.48 : isCentered ? 0.16 : -Math.min(0.22, Math.abs(relX) * 0.045);
+    let targetScale = (isHovered ? 1.09 : isCentered ? 1.04 : 0.98) * garmentScaleBase;
 
     if (isSelected) {
       if (modalCentered) {
         targetX = 0;
-        targetY = 0.88;
+        targetY = 0.84;
         targetZ = 0.3;
         targetScale = 1.12 * inspectZoom;
       } else {
         targetX = isMobile ? 0 : -1.02;
-        targetY = isMobile ? 1.56 : 1.38;
+        targetY = isMobile ? 1.52 : 1.34;
         targetZ = isMobile ? 1.35 : 1.65;
         targetScale = (isMobile ? 1.05 : 1.24) * inspectZoom;
       }
@@ -173,8 +183,8 @@ export default function GarmentMesh({
 
     if (!reducedMotion && !isSelected) {
       const stiffness = 24 + (index % 4) * 2.5;
-      const damping = 5.4;
-      const targetForce = THREE.MathUtils.clamp(-dragVelocity * 0.035, -0.14, 0.14);
+      const damping = 5.2;
+      const targetForce = THREE.MathUtils.clamp(-dragVelocity * 0.036, -0.14, 0.14);
       const accel = (targetForce - swingState.current.angle) * stiffness - swingState.current.velocity * damping;
       swingState.current.velocity += accel * delta;
       swingState.current.angle += swingState.current.velocity * delta;
@@ -190,11 +200,10 @@ export default function GarmentMesh({
       desiredRotY = inspectTilt.y + (showingBack && product.hasRealBackView ? Math.PI : 0);
       desiredRotX = inspectTilt.x;
     } else if (isHovered && !reducedMotion) {
-      desiredRotY = 0.2;
+      desiredRotY = 0.24;
     } else {
-      // Subtle boutique showroom turn toward center + gentle sway
       const showroomTurn = THREE.MathUtils.clamp(-relX * 0.055, -0.2, 0.2);
-      const sway = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.75 + index * 0.9) * 0.028;
+      const sway = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 0.85 + index * 0.9) * 0.032;
       desiredRotY = showroomTurn + sway;
     }
 
@@ -202,9 +211,22 @@ export default function GarmentMesh({
     currentRotX.current = THREE.MathUtils.lerp(currentRotX.current, desiredRotX, 1 - Math.exp(-7.5 * delta));
     garmentGroupRef.current.rotation.y = currentRotY.current;
     garmentGroupRef.current.rotation.x = currentRotX.current;
+
+    // Gentle living cloth ripple along the lower garment hem
+    if (!reducedMotion && (isHovered || isSelected || isCentered || Math.abs(dragVelocity) > 0.05)) {
+      const pos = geometry.attributes.position;
+      const t = state.clock.elapsedTime * 2.4 + index * 1.1;
+      const amp = Math.min(0.026, 0.008 + Math.abs(dragVelocity) * 0.012);
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const bottomWeight = Math.max(0, (0.67 - y) / 1.34);
+        pos.setZ(i, baseZ[i] + Math.sin(x * 3.8 + t) * amp * bottomWeight * bottomWeight);
+      }
+      pos.needsUpdate = true;
+    }
   });
 
-  // Cull garments outside the visible architectural chrome stanchions (smooth rail clip)
   if (!isSelected && !modalCentered && distFromCenter > visibleLimitX - 0.18) {
     return null;
   }
@@ -230,25 +252,28 @@ export default function GarmentMesh({
   return (
     <group ref={pivotRef} position={[baseX, 1.48, 0]}>
       <group ref={garmentGroupRef}>
-        {/* Slim Brushed Chrome Hanger Hook Locked on Rail */}
+        {/* Boutique Hanger: Chrome Hook & Stem + Sculpted Chocopie Wood Bar tucked behind collar */}
         <group visible={!isSelected}>
-          <mesh position={[0, 0.015, 0]} rotation={[0, Math.PI / 2, 0]}>
-            <torusGeometry args={[0.042, 0.008, 10, 20, Math.PI * 1.45]} />
-            <meshStandardMaterial color="#EDF1F5" metalness={0.95} roughness={0.16} />
+          {/* Brushed Chrome Rail Hook */}
+          <mesh position={[0, 0.018, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[0.042, 0.008, 12, 22, Math.PI * 1.45]} />
+            <meshStandardMaterial color="#EDF1F5" metalness={0.95} roughness={0.14} />
           </mesh>
-          <mesh position={[0, -0.065, 0]}>
-            <cylinderGeometry args={[0.007, 0.007, 0.11, 10]} />
-            <meshStandardMaterial color="#DCE4EA" metalness={0.92} roughness={0.2} />
+          {/* Chrome Neck Stem */}
+          <mesh position={[0, -0.068, -0.008]}>
+            <cylinderGeometry args={[0.008, 0.008, 0.12, 10]} />
+            <meshStandardMaterial color="#DCE4EA" metalness={0.94} roughness={0.18} />
           </mesh>
+          {/* Matte Chocopie Boutique Shoulder Bar (sits cleanly behind neckline) */}
           <mesh geometry={hangerGeo}>
-            <meshStandardMaterial color="#EDF1F5" metalness={0.92} roughness={0.2} />
+            <meshStandardMaterial color="#432F2E" metalness={0.18} roughness={0.55} />
           </mesh>
         </group>
 
-        {/* Front Volumetric Curved 3D Garment Mesh (toneMapped=false keeps true whites & vibrant prints) */}
+        {/* Crisp Front Garment Mesh (collar tucked neatly over hanger shoulders) */}
         <mesh
           geometry={geometry}
-          position={[0, -0.82, 0.025]}
+          position={[0, -0.77, 0.018]}
           onPointerOver={(e) => {
             e.stopPropagation();
             if (!isAnySelected) {
@@ -271,7 +296,7 @@ export default function GarmentMesh({
               emissiveIntensity={0.62}
               toneMapped={false}
               transparent
-              alphaTest={0.08}
+              alphaTest={0.02}
               roughness={0.9}
               metalness={0}
               side={THREE.DoubleSide}
@@ -282,22 +307,22 @@ export default function GarmentMesh({
           )}
         </mesh>
 
-        {/* Back Depth Shell for realistic 3D thickness during rotation/tilt */}
-        {activeTexture && (
+        {/* Recessed Inner Depth Layer ONLY visible during deep 3D inspection rotation (no halo on rack) */}
+        {activeTexture && isSelected && (
           <mesh
             geometry={geometry}
-            position={[0, -0.82, -0.018]}
-            scale={[0.985, 0.99, -0.8]}
+            position={[0, -0.77, -0.022]}
+            scale={[0.94, 0.95, 1]}
           >
             <meshStandardMaterial
               map={activeTexture}
-              color="#7a6d6b"
+              color="#665756"
               transparent
-              alphaTest={0.1}
+              alphaTest={0.5}
               roughness={0.95}
               metalness={0}
               side={THREE.DoubleSide}
-              opacity={opacity * 0.9}
+              opacity={0.85}
             />
           </mesh>
         )}

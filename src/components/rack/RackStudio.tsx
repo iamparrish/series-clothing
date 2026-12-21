@@ -249,13 +249,27 @@ export default function RackStudio({
     };
   }, [reducedMotion, webglSupported, skipIntro]);
 
-  // Reset rack scroll gently when collection changes
+  // Reset rack scroll & play staggered garment drop-in whenever collection changes
   useEffect(() => {
     const centerStart = Math.min(maxOffset, Math.min(2, Math.floor(filteredProducts.length / 2)) * itemSpacing);
     targetOffsetRef.current = filteredProducts.length > 4 ? centerStart : maxOffset / 2;
     if (filteredProducts.length <= 3) targetOffsetRef.current = maxOffset / 2;
     setHoveredIndex(null);
-  }, [activeCollection, filteredProducts.length, maxOffset, itemSpacing]);
+
+    if (introDone && !reducedMotion) {
+      const dropState = { p: 0 };
+      setDropProgress(0);
+      const t = gsap.to(dropState, {
+        p: 1,
+        duration: 0.75,
+        ease: "power2.out",
+        onUpdate: () => setDropProgress(dropState.p),
+      });
+      return () => {
+        t.kill();
+      };
+    }
+  }, [activeCollection, filteredProducts.length, maxOffset, itemSpacing, introDone, reducedMotion]);
 
   // Smooth inertia physics loop for rack offset & swing velocity
   useEffect(() => {
@@ -654,7 +668,7 @@ export default function RackStudio({
         >
           <Canvas
             shadows
-            dpr={[1, 1.5]}
+            dpr={[1, 2]}
             frameloop={tabHidden ? "never" : "always"}
             camera={{ position: [0, 0.34, 6.75], fov: 32, near: 0.1, far: 40 }}
             gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
