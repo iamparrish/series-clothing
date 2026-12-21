@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env.local
+.env*.local
+.data/
+public/images/cutouts/_tmp_*
+tsconfig.tsbuildinfo
+*.log

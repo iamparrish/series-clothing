@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --series-blue: #C4DAE8;
+  --series-blue-soft: #D7E6F0;
+  --series-blue-deep: #AECADF;
+  --series-butter: #FEEFB8;
+  --series-butter-soft: #FFF7D6;
+  --series-butter-deep: #F3DF99;
+  --series-chocopie: #432F2E;
+  --series-chocopie-soft: #5C4443;
+  --series-chocopie-muted: rgba(67, 47, 46, 0.72);
+  --series-border: rgba(67, 47, 46, 0.16);
+  --series-border-strong: rgba(67, 47, 46, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--series-blue);
+  color: var(--series-chocopie);
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-bodoni), Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.font-body {
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Visible accessible focus ring using Chocopie/Butter */
+:focus-visible {
+  outline: 2px solid var(--series-chocopie);
+  outline-offset: 2px;
+}
+
+.bg-chocopie :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline: 2px solid var(--series-butter);
+  outline-offset: 2px;
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--series-blue-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(67, 47, 46, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--series-chocopie);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
