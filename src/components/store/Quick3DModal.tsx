@@ -17,6 +17,7 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
   const [inspectTilt, setInspectTilt] = useState({ x: 0, y: 0 });
   const [inspectZoom, setInspectZoom] = useState(1);
   const [showingBack, setShowingBack] = useState(false);
+  const [autoSpin, setAutoSpin] = useState(true);
   const [dragging, setDragging] = useState(false);
   const [lastX, setLastX] = useState(0);
 
@@ -25,6 +26,7 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
     setInspectTilt({ x: 0, y: 0 });
     setInspectZoom(1);
     setShowingBack(false);
+    setAutoSpin(true);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -32,6 +34,19 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [product, onClose]);
+
+  useEffect(() => {
+    if (!product || !autoSpin || dragging) return;
+    let raf = 0;
+    const start = performance.now();
+    const spin = (now: number) => {
+      const t = (now - start) / 1000;
+      setInspectTilt((prev) => ({ ...prev, y: Math.sin(t * 0.9) * 0.34 }));
+      raf = requestAnimationFrame(spin);
+    };
+    raf = requestAnimationFrame(spin);
+    return () => cancelAnimationFrame(raf);
+  }, [product, autoSpin, dragging]);
 
   if (!product) return null;
 
@@ -70,6 +85,7 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
         <div
           className="relative h-[42vh] overflow-hidden lg:col-span-7 lg:h-full"
           onPointerDown={(e) => {
+            setAutoSpin(false);
             setDragging(true);
             setLastX(e.clientX);
           }}
@@ -128,10 +144,27 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
             />
           </Canvas>
 
-          <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-current/25 bg-[#FEEFB8]/90 px-4 py-1.5 text-xs font-semibold text-[#432F2E]">
-            <span className="inline-flex items-center gap-1.5">
-              <RotateCw className="h-3.5 w-3.5" /> Drag garment to inspect in 3D
-            </span>
+          <div className="pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-current/25 bg-[#FEEFB8]/95 px-3.5 py-1.5 text-xs font-semibold text-[#432F2E] shadow-md">
+            <RotateCw className={`h-3.5 w-3.5 ${autoSpin ? "animate-spin" : ""}`} style={{ animationDuration: "5s" }} />
+            <span className="hidden sm:inline">Drag to inspect ·</span>
+            <button
+              type="button"
+              onClick={() => setAutoSpin((s) => !s)}
+              className="rounded-full bg-[#432F2E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FEEFB8]"
+            >
+              {autoSpin ? "Pause 3D" : "Auto-Spin"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAutoSpin(false);
+                setInspectTilt({ x: 0, y: 0 });
+                setInspectZoom(1);
+              }}
+              className="rounded-full border border-[#432F2E]/30 px-2 py-0.5 text-[10px] font-bold uppercase"
+            >
+              Reset
+            </button>
           </div>
         </div>
 

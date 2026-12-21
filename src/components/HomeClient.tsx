@@ -8,6 +8,7 @@ import CartDrawer from "@/components/layout/CartDrawer";
 import SearchModal from "@/components/layout/SearchModal";
 import WelcomeOfferBanner from "@/components/layout/WelcomeOfferBanner";
 import Footer from "@/components/layout/Footer";
+import ScrollEffectsBar from "@/components/layout/ScrollEffectsBar";
 import RackStudio from "@/components/rack/RackStudio";
 import HomeSections from "@/components/store/HomeSections";
 
@@ -66,6 +67,7 @@ export default function HomeClient() {
       <CartDrawer />
       <SearchModal />
       <WelcomeOfferBanner />
+      <ScrollEffectsBar />
     </div>
   );
 }

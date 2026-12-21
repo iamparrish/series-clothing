@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Star, Play, Mail, CheckCircle2 } from "lucide-react";
 import type { Product } from "@/types/store";
 import { BRAND_CONFIG, LIVE_REVIEWS } from "@/data/brand";
 import ProductCard from "@/components/store/ProductCard";
 import Quick3DModal from "@/components/store/Quick3DModal";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HomeSectionsProps {
   products: Product[];
@@ -54,6 +58,53 @@ export default function HomeSections({
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [subMsg, setSubMsg] = useState<{ ok?: boolean; text: string } | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      // Staggered 3D perspective reveal for scroll sections
+      gsap.utils.toArray<HTMLElement>("[data-scroll-reveal]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 44, opacity: 0, rotateX: 6, transformPerspective: 1000 },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      // Scrubbed image parallax inside Collection editorial cards
+      gsap.utils.toArray<HTMLElement>("[data-parallax-img]").forEach((img) => {
+        gsap.fromTo(
+          img,
+          { yPercent: -6, scale: 1.08 },
+          {
+            yPercent: 6,
+            scale: 1.08,
+            ease: "none",
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
+      });
+    }, rootRef);
+    return () => ctx.revert();
+  }, []);
 
   const newArrivals = useMemo(() => products.slice(0, 8), [products]);
 
@@ -91,23 +142,31 @@ export default function HomeSections({
   }
 
   return (
-    <div className="bg-[#C4DAE8] text-[#432F2E]">
-      {/* Editorial Streetwear Marquee Strip */}
-      <div className="border-b border-[#432F2E]/15 bg-[#432F2E] py-2.5 text-[#FEEFB8]">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 text-[10px] font-bold uppercase tracking-[0.26em] sm:text-[11px]">
-          <span>Express Yourself Effortlessly</span>
-          <span aria-hidden="true">·</span>
-          <span>3D Virtual Showroom</span>
-          <span aria-hidden="true">·</span>
-          <span>Code WELCOME10 for 10% Off</span>
-          <span aria-hidden="true">·</span>
-          <span>Designed for Street Culture</span>
+    <div ref={rootRef} className="bg-[#C4DAE8] text-[#432F2E]">
+      {/* Continuous Editorial Streetwear Marquee Strip */}
+      <div className="overflow-hidden border-b border-[#432F2E]/15 bg-[#432F2E] py-3 text-[#FEEFB8]">
+        <div className="animate-series-marquee items-center gap-8 text-[11px] font-bold uppercase tracking-[0.26em]">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
+              <span>Express Yourself Effortlessly</span>
+              <span aria-hidden="true">·</span>
+              <span>3D Virtual Showroom</span>
+              <span aria-hidden="true">·</span>
+              <span>Code WELCOME10 for 10% Off</span>
+              <span aria-hidden="true">·</span>
+              <span>Designed for Street Culture</span>
+              <span aria-hidden="true">·</span>
+              <span>Series Essentials · Meme Series · Quotes Series</span>
+              <span aria-hidden="true">·</span>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* 1. New Arrivals Interactive Row */}
       <section
         id="new-arrivals"
+        data-scroll-reveal
         className="mx-auto max-w-[1440px] border-b border-[#432F2E]/15 px-4 py-14 sm:px-6 lg:px-10"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -164,14 +223,15 @@ export default function HomeSections({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div data-scroll-reveal className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {COLLECTION_HIGHLIGHTS.map((col) => (
               <article
                 key={col.slug}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#432F2E]/20 bg-[#C4DAE8]"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-[#432F2E]/20 bg-[#C4DAE8] shadow-sm transition-shadow duration-300 hover:shadow-xl"
               >
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <img
+                    data-parallax-img
                     src={col.image}
                     alt={col.title}
                     loading="lazy"
@@ -214,7 +274,7 @@ export default function HomeSections({
       </section>
 
       {/* 3. Full Catalogue 2D Grid */}
-      <section className="mx-auto max-w-[1440px] border-b border-[#432F2E]/15 px-4 py-16 sm:px-6 lg:px-10">
+      <section data-scroll-reveal className="mx-auto max-w-[1440px] border-b border-[#432F2E]/15 px-4 py-16 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
@@ -280,7 +340,7 @@ export default function HomeSections({
       </section>
 
       {/* 4. Real Customer Reviews + Live Review Video */}
-      <section className="border-b border-[#432F2E]/15 bg-[#FEEFB8] py-16">
+      <section data-scroll-reveal className="border-b border-[#432F2E]/15 bg-[#FEEFB8] py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -341,7 +401,7 @@ export default function HomeSections({
       </section>
 
       {/* 5. Join the Series Community */}
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
+      <section data-scroll-reveal className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] px-6 py-12 text-center shadow-sm sm:px-12">
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
             Early Access to Limited Drops

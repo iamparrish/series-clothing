@@ -80,6 +80,25 @@ body {
   scrollbar-width: none;
 }
 
+@keyframes series-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-series-marquee {
+  display: flex;
+  width: max-content;
+  animation: series-marquee 26s linear infinite;
+}
+
+.animate-series-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -268,11 +268,11 @@ export default function GarmentMesh({
               map={activeTexture}
               emissiveMap={activeTexture}
               emissive="#ffffff"
-              emissiveIntensity={0.44}
+              emissiveIntensity={0.62}
               toneMapped={false}
               transparent
               alphaTest={0.08}
-              roughness={0.85}
+              roughness={0.9}
               metalness={0}
               side={THREE.DoubleSide}
               opacity={opacity}

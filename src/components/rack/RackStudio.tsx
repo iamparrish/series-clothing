@@ -95,6 +95,7 @@ export default function RackStudio({
   const [tabHidden, setTabHidden] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(1280);
+  const [scrollY, setScrollY] = useState(0);
 
   // Opening animation state
   const [introDone, setIntroDone] = useState(false);
@@ -170,10 +171,19 @@ export default function RackStudio({
     const onVis = () => setTabHidden(document.hidden);
     document.addEventListener("visibilitychange", onVis);
 
+    let sRaf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(sRaf);
+      sRaf = requestAnimationFrame(() => setScrollY(window.scrollY || 0));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => {
       mq.removeEventListener("change", onMq);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVis);
+      cancelAnimationFrame(sRaf);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
@@ -496,7 +506,7 @@ export default function RackStudio({
         }`}
       />
 
-      {/* Giant Faded Parallax Wordmark Behind Rack */}
+      {/* Giant Faded Parallax Wordmark Behind Rack (scrolls + drags in 3D depth) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
@@ -505,7 +515,7 @@ export default function RackStudio({
           style={{
             transform: selectedProduct
               ? "translate3d(0, -10%, 0)"
-              : `translate3d(${-renderOffset * 26}px, -4%, 0)`,
+              : `translate3d(${-renderOffset * 26 - scrollY * 0.14}px, ${-4 + scrollY * 0.04}%, 0)`,
             opacity: uiOpacity,
           }}
           className={`font-heading whitespace-nowrap px-6 text-center text-[17vw] font-black leading-none tracking-tighter transition-colors duration-700 sm:text-[14vw] ${
@@ -625,9 +635,15 @@ export default function RackStudio({
           </div>
         </div>
       ) : (
-        /* 3D Interactive Rack Canvas (starts cleanly below the top editorial bar & pills) */
+        /* 3D Interactive Rack Canvas (starts cleanly below the top editorial bar & pills + smooth scroll depth) */
         <div
-          className={`absolute inset-x-0 bottom-0 z-10 touch-pan-y ${
+          style={{
+            transform:
+              !selectedProduct && !reducedMotion
+                ? `translate3d(0, ${Math.min(40, scrollY * 0.06)}px, 0) scale(${Math.max(0.95, 1 - scrollY * 0.0001)})`
+                : undefined,
+          }}
+          className={`absolute inset-x-0 bottom-0 z-10 touch-pan-y transition-transform duration-75 ${
             selectedProduct ? "top-0" : "top-[198px] sm:top-[136px]"
           }`}
           onPointerDown={handleStagePointerDown}
@@ -748,9 +764,25 @@ export default function RackStudio({
             </button>
           </div>
 
-          <p className="hidden rounded-full border border-[#432F2E]/20 bg-[#FEEFB8]/85 px-4 py-1.5 text-xs font-semibold text-[#432F2E] backdrop-blur-sm md:block">
-            Drag to explore · Click to view
-          </p>
+          <div className="hidden items-center gap-3 rounded-full border border-[#432F2E]/20 bg-[#FEEFB8]/90 px-4 py-1.5 text-xs font-semibold text-[#432F2E] backdrop-blur-sm md:flex pointer-events-auto">
+            <span>
+              Piece {Math.max(1, centerIdx + 1)}/{filteredProducts.length}
+            </span>
+            <input
+              type="range"
+              aria-label="Scrub through clothing rack"
+              min={0}
+              max={Math.max(0, filteredProducts.length - 1)}
+              value={Math.max(0, centerIdx)}
+              onChange={(e) => {
+                const idx = Number(e.target.value);
+                targetOffsetRef.current = idx * itemSpacing;
+                velocityRef.current = 0;
+              }}
+              className="h-1.5 w-28 cursor-pointer accent-[#432F2E]"
+            />
+            <span className="opacity-75">Drag or Click</span>
+          </div>
 
           <button
             type="button"

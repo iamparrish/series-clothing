@@ -79,12 +79,12 @@ export default function ChromeRail({
     <>
       {studioLights}
 
-      {/* Calibrated Studio Lighting */}
-      <hemisphereLight args={["#FFFFFF", isDarkTheme ? "#432F2E" : "#C4DAE8", 1.2]} />
-      <ambientLight intensity={0.95} color="#FFFFFF" />
-      <directionalLight position={[-4, 5.5, 5.5]} intensity={1.25} color="#FFFDF8" />
-      <directionalLight position={[0, 1.4, 7]} intensity={0.95} color="#FFFFFF" />
-      <directionalLight position={[4.5, 2.5, 3]} intensity={0.45} color="#C4DAE8" />
+      {/* Calibrated Studio Lighting (ensures true bright whites & crisp shadows) */}
+      <hemisphereLight args={["#FFFFFF", isDarkTheme ? "#432F2E" : "#C4DAE8", 1.35]} />
+      <ambientLight intensity={1.25} color="#FFFFFF" />
+      <directionalLight position={[-4, 5.5, 5.5]} intensity={1.35} color="#FFFDF8" />
+      <directionalLight position={[0, 1.4, 7]} intensity={1.25} color="#FFFFFF" />
+      <directionalLight position={[4.5, 2.5, 3]} intensity={0.6} color="#C4DAE8" />
 
       {/* Dynamic Warm Studio Spotlight following active garment */}
       <pointLight
