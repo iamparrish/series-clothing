@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { Product } from "@/types/store";
 import { BRAND_CONFIG } from "@/data/brand";
+import { baseUrl } from "@/lib/assets";
 import ChromeRail from "./ChromeRail";
 import GarmentMesh from "./GarmentMesh";
 import ProductDetailPanel from "@/components/store/ProductDetailPanel";
@@ -318,8 +319,10 @@ export default function RackStudio({
     setInspectZoom(1);
     setShowingBack(false);
     setHoveredIndex(null);
-    if (window.location.pathname !== `/products/${product.slug}`) {
-      window.history.pushState({ seriesProductSlug: product.slug }, "", `/products/${product.slug}`);
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("piece") !== product.slug) {
+      url.searchParams.set("piece", product.slug);
+      window.history.pushState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
     }
   }, []);
 
@@ -328,17 +331,33 @@ export default function RackStudio({
     setShowingBack(false);
     setInspectTilt({ x: 0, y: 0 });
     setInspectZoom(1);
-    if (!fromPopState && window.location.pathname.startsWith("/products/")) {
-      window.history.pushState({}, "", "/");
+    const url = new URL(window.location.href);
+    if (!fromPopState && url.searchParams.has("piece")) {
+      url.searchParams.delete("piece");
+      window.history.pushState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
     }
   }, []);
 
   useEffect(() => {
-    const onPopState = () => {
-      if (window.location.pathname === "/") {
+    const syncFromQuery = () => {
+      const slug = new URLSearchParams(window.location.search).get("piece");
+      if (!slug) {
         closeProductView(true);
+        return;
       }
+      const match = products.find((p) => p.slug === slug || p.wpSlug === slug);
+      if (match) setSelectedProduct(match);
     };
+    const initSlug = new URLSearchParams(window.location.search).get("piece");
+    if (initSlug) {
+      const match = products.find((p) => p.slug === initSlug || p.wpSlug === initSlug);
+      if (match) setSelectedProduct(match);
+    }
+    window.addEventListener("popstate", syncFromQuery);
+    return () => window.removeEventListener("popstate", syncFromQuery);
+  }, [products, closeProductView]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && selectedProduct) {
         closeProductView(false);
@@ -353,10 +372,8 @@ export default function RackStudio({
       }
     };
 
-    window.addEventListener("popstate", onPopState);
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      window.removeEventListener("popstate", onPopState);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [selectedProduct, closeProductView, itemSpacing, maxOffset]);

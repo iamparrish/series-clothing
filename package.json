@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "export:gh-pages": "node scripts/export-gh-pages.mjs",
+    "start": "npx serve out",
     "lint": "eslint"
   },
   "dependencies": {

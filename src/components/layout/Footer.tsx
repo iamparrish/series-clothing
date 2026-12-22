@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { MessageCircle, Instagram, Facebook, ArrowUpRight } from "lucide-react";
 import { BRAND_CONFIG } from "@/data/brand";
+import { baseUrl } from "@/lib/assets";
 
 export default function Footer() {
   const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
@@ -11,7 +12,7 @@ export default function Footer() {
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         "Hi SERIES! I have a question about a product."
       )}`
-    : "/contact?topic=whatsapp";
+    : baseUrl("/contact?topic=whatsapp");
 
   return (
     <footer

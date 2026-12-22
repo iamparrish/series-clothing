@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { User, Package, KeyRound, AlertCircle } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
+import { submitAccountPortal } from "@/lib/storeApi";
 import Footer from "@/components/layout/Footer";
 import CartDrawer from "@/components/layout/CartDrawer";
 import SearchModal from "@/components/layout/SearchModal";
@@ -23,20 +24,10 @@ export default function AccountPage() {
     e.preventDefault();
     setLoading(true);
     setStatusMsg(null);
-    try {
-      const res = await fetch("/api/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: tab, email, name }),
-      });
-      const data = await res.json();
-      if (data.orders) setOrders(data.orders);
-      setStatusMsg(data.message || (data.ok ? "Request complete." : "Could not complete request."));
-    } catch {
-      setStatusMsg("Network error. Please try again.");
-    } finally {
-      setLoading(false);
-    }
+    const data = await submitAccountPortal({ action: tab, email, name });
+    if (data.orders) setOrders(data.orders);
+    setStatusMsg(data.message || (data.ok ? "Request complete." : "Could not complete request."));
+    setLoading(false);
   }
 
   return (

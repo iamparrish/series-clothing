@@ -1,4 +1,5 @@
 import type { CustomerReview } from "@/types/store";
+import { assetUrl } from "@/lib/assets";
 
 // Verbatim Google reviews displayed on https://seriesclothing.com/ via Trustindex
 export const LIVE_REVIEWS: CustomerReview[] = [
@@ -30,8 +31,8 @@ export const BRAND_CONFIG = {
   headline: "Express yourself Effortlessly",
   footerLine: "Designed for Street Culture.",
   liveStoreUrl: "https://seriesclothing.com",
-  logoPath: "/images/series-logo.png",
-  reviewVideoPath: "/videos/review-reel.mp4",
+  logoPath: assetUrl("/images/series-logo.png"),
+  reviewVideoPath: assetUrl("/videos/review-reel.mp4"),
   socials: {
     instagram: "https://www.instagram.com/seriesclothing.official/",
     facebook: "https://www.facebook.com/profile.php?id=61556289335573",

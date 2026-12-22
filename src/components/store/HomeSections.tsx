@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Star, Play, Mail, CheckCircle2 } from "lucide-react";
 import type { Product } from "@/types/store";
 import { BRAND_CONFIG, LIVE_REVIEWS } from "@/data/brand";
+import { assetUrl } from "@/lib/assets";
+import { subscribeCommunity } from "@/lib/storeApi";
 import ProductCard from "@/components/store/ProductCard";
 import Quick3DModal from "@/components/store/Quick3DModal";
 
@@ -24,7 +26,7 @@ const COLLECTION_HIGHLIGHTS = [
     subtitle: "Core Oversized Streetwear Pieces",
     description:
       "Heavyweight everyday silhouettes with distressed vintage graphics, minimal typography, and relaxed dropped shoulders.",
-    image: "/images/products/week-days-like-this-vintage-graphic/img-3.png",
+    image: assetUrl("/images/products/week-days-like-this-vintage-graphic/img-3.png"),
     cta: "Explore Series Essentials",
   },
   {
@@ -33,7 +35,7 @@ const COLLECTION_HIGHLIGHTS = [
     subtitle: "Internet Culture & Desi Humour",
     description:
       "Unapologetic cultural references and bold statement prints engineered for everyday street conversation.",
-    image: "/images/products/pavitra-paapi-oversized-t-shirt/img-3.png",
+    image: assetUrl("/images/products/pavitra-paapi-oversized-t-shirt/img-3.png"),
     cta: "Explore Meme Series",
   },
   {
@@ -42,7 +44,7 @@ const COLLECTION_HIGHLIGHTS = [
     subtitle: "Statement Back & Chest Typography",
     description:
       "Crisp editorial quotes with high-contrast back prints and effortless everyday fits.",
-    image: "/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.png",
+    image: assetUrl("/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.png"),
     cta: "Explore Quotes Series",
   },
 ];
@@ -125,20 +127,10 @@ export default function HomeSections({
     e.preventDefault();
     setSubmitting(true);
     setSubMsg(null);
-    try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      setSubMsg({ ok: res.ok && data.ok, text: data.message });
-      if (res.ok && data.ok) setEmail("");
-    } catch {
-      setSubMsg({ ok: false, text: "Network error. Please try again." });
-    } finally {
-      setSubmitting(false);
-    }
+    const data = await subscribeCommunity(email);
+    setSubMsg({ ok: data.ok, text: data.message });
+    if (data.ok) setEmail("");
+    setSubmitting(false);
   }
 
   return (

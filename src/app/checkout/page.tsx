@@ -18,6 +18,12 @@ import Footer from "@/components/layout/Footer";
 import CartDrawer from "@/components/layout/CartDrawer";
 import SearchModal from "@/components/layout/SearchModal";
 import type { OrderRecord } from "@/types/store";
+import {
+  startCheckoutSession,
+  validateStoreCoupon,
+  verifyCheckoutSession,
+} from "@/lib/storeApi";
+import { assetUrl } from "@/lib/assets";
 import { trackStoreEvent } from "@/lib/analytics";
 
 declare global {
@@ -99,14 +105,9 @@ export default function CheckoutPage() {
     e.preventDefault();
     const code = promoInput.trim().toUpperCase();
     if (!code) return;
-    const res = await fetch("/api/coupon", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code, subtotal }),
-    });
-    const data = await res.json();
+    const data = await validateStoreCoupon(code, subtotal);
     if (data.valid) {
-      setCoupon(data.code, data.discountPercent, null);
+      setCoupon(data.code || code, data.discountPercent, null);
       setPromoStatus(data.message);
     } else {
       setCoupon(null, 0, data.message);
@@ -133,19 +134,14 @@ export default function CheckoutPage() {
     trackStoreEvent("begin_checkout", { currency: "INR", value: total, items: cartSnapshot.length });
 
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          items,
-          couponCode,
-          paymentMethod,
-          customer: { name, email, phone, address, city, state: stateName, pincode },
-        }),
+      const data = await startCheckoutSession({
+        items,
+        couponCode,
+        paymentMethod,
+        customer: { name, email, phone, address, city, state: stateName, pincode },
       });
-      const data = await res.json();
 
-      if (!res.ok) {
+      if (!data.ok || !data.orderNumber || !data.totals) {
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         setGeneralError(data.error || "Could not start checkout.");
         setSubmitting(false);
@@ -157,13 +153,13 @@ export default function CheckoutPage() {
         const order: OrderRecord = {
           orderNumber: data.orderNumber,
           wcOrderId: data.wcOrderId,
-          mode: data.mode,
+          mode: data.mode || "test-mode",
           status: "confirmed",
           paymentMethod: "cod",
           items: cartSnapshot,
           subtotal: data.totals.subtotal,
           discount: data.totals.discount,
-          couponCode: data.totals.appliedCoupon,
+          couponCode: data.totals.appliedCoupon || undefined,
           shipping: data.totals.shipping,
           total: data.totals.total,
           customer: { name, email, phone, address, city, state: stateName, pincode },
@@ -176,53 +172,47 @@ export default function CheckoutPage() {
       }
 
       // Case 2: Live Razorpay key configured
-      if (data.gatewayMode === "razorpay-live-ready" && window.Razorpay) {
+      if (data.gatewayMode === "razorpay-live-ready" && window.Razorpay && data.razorpayKeyId) {
+        const orderNumber = data.orderNumber;
+        const wcOrderId = data.wcOrderId;
+        const totals = data.totals;
         const rzp = new window.Razorpay({
           key: data.razorpayKeyId,
           amount: data.amountPaise,
           currency: "INR",
           name: "SERIES Clothing",
-          description: `Order ${data.orderNumber}`,
+          description: `Order ${orderNumber}`,
           order_id: data.razorpayOrderId,
           prefill: { name, email, contact: phone },
           theme: { color: "#432F2E" },
           modal: {
             ondismiss: async () => {
-              await fetch("/api/checkout/verify", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ orderNumber: data.orderNumber, testOutcome: "cancelled" }),
-              });
+              await verifyCheckoutSession({ orderNumber, testOutcome: "cancelled" });
               restoreItems(cartSnapshot);
               setGeneralError("Payment window closed before completion. Your cart has been preserved.");
               setSubmitting(false);
             },
           },
           handler: async (response: Record<string, string>) => {
-            const vRes = await fetch("/api/checkout/verify", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                orderNumber: data.orderNumber,
-                wcOrderId: data.wcOrderId,
-                ...response,
-              }),
+            const vData = await verifyCheckoutSession({
+              orderNumber,
+              wcOrderId,
+              ...response,
             });
-            const vData = await vRes.json();
-            if (vRes.ok && vData.verified) {
+            if (vData.ok && vData.verified) {
               setConfirmedOrder({
-                orderNumber: data.orderNumber,
-                wcOrderId: data.wcOrderId,
+                orderNumber,
+                wcOrderId,
                 mode: vData.mode,
                 status: "confirmed",
                 paymentMethod: "razorpay",
                 paymentId: vData.paymentId,
                 items: cartSnapshot,
-                subtotal: data.totals.subtotal,
-                discount: data.totals.discount,
-                couponCode: data.totals.appliedCoupon,
-                shipping: data.totals.shipping,
-                total: data.totals.total,
+                subtotal: totals.subtotal,
+                discount: totals.discount,
+                couponCode: totals.appliedCoupon || undefined,
+                shipping: totals.shipping,
+                total: totals.total,
                 customer: { name, email, phone, address, city, state: stateName, pincode },
                 createdAt: new Date().toISOString(),
               });
@@ -238,7 +228,7 @@ export default function CheckoutPage() {
         return;
       }
 
-      // Case 3: Clearly labelled Test Mode Gateway (until Razorpay keys are pasted in .env.local)
+      // Case 3: Clearly labelled Test Mode Gateway (until Razorpay keys & backend are connected)
       setTestPayDialog({
         orderNumber: data.orderNumber,
         wcOrderId: data.wcOrderId,
@@ -254,16 +244,11 @@ export default function CheckoutPage() {
   async function resolveTestPayment(outcome: "success" | "failed" | "cancelled") {
     if (!testPayDialog) return;
     const cartSnapshot = [...items];
-    const res = await fetch("/api/checkout/verify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        orderNumber: testPayDialog.orderNumber,
-        wcOrderId: testPayDialog.wcOrderId,
-        testOutcome: outcome,
-      }),
+    const data = await verifyCheckoutSession({
+      orderNumber: testPayDialog.orderNumber,
+      wcOrderId: testPayDialog.wcOrderId,
+      testOutcome: outcome,
     });
-    const data = await res.json();
 
     if (outcome === "success" && data.verified) {
       setConfirmedOrder({
@@ -580,7 +565,7 @@ export default function CheckoutPage() {
                       className="flex items-center gap-3 border-b border-[#432F2E]/10 pb-3"
                     >
                       <img
-                        src={item.image}
+                        src={assetUrl(item.image)}
                         alt={item.name}
                         className="h-16 w-12 rounded-lg object-cover"
                       />

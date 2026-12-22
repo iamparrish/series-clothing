@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
+import { assetUrl, baseUrl } from "@/lib/assets";
 
 const bodoni = Bodoni_Moda({
   subsets: ["latin"],
@@ -21,10 +22,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: baseUrl("/favicon.ico"), sizes: "any" },
+      { url: baseUrl("/icon.png"), type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: baseUrl("/apple-icon.png"), sizes: "180x180", type: "image/png" }],
   },
   title: {
     default: "SERIES — Express Yourself Effortlessly | Indian Streetwear",
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "SERIES Clothing",
     images: [
       {
-        url: "/images/series-logo.png",
+        url: assetUrl("/images/series-logo.png"),
         width: 800,
         height: 400,
         alt: "SERIES Clothing Logo",
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SERIES — Express Yourself Effortlessly",
     description: "Indian Streetwear Studio. Designed for Street Culture.",
-    images: ["/images/series-logo.png"],
+    images: [assetUrl("/images/series-logo.png")],
   },
 };
 

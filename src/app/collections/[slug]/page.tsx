@@ -44,6 +44,10 @@ const COLLECTION_META: Record<
   },
 };
 
+export function generateStaticParams() {
+  return Object.keys(COLLECTION_META).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

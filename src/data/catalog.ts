@@ -1,8 +1,9 @@
 import type { Product } from "@/types/store";
+import { assetUrl } from "@/lib/assets";
 
-// Auto-synced from live https://seriesclothing.com/ WooCommerce Store API (42 products)
+// Auto-synced from live https://seriesclothing.com/ WooCommerce Store API
 // Edit or add products here without touching any 3D rack code.
-export const CATALOG_PRODUCTS: Product[] = [
+const RAW_CATALOG_PRODUCTS: Product[] = [
   {
     "id": 3001,
     "name": "WEEK DAYS LIKE THIS – Vintage Graphic",
@@ -5132,6 +5133,16 @@ export const CATALOG_PRODUCTS: Product[] = [
     "isHoodie": false
   }
 ];
+
+export const CATALOG_PRODUCTS: Product[] = RAW_CATALOG_PRODUCTS.map((p) => ({
+  ...p,
+  images: p.images.map((img) => ({
+    ...img,
+    local: assetUrl(img.local),
+  })),
+  cutoutImage: assetUrl(p.cutoutImage),
+  backImage: p.backImage ? assetUrl(p.backImage) : null,
+}));
 
 export function getProductBySlug(slug: string): Product | undefined {
   return CATALOG_PRODUCTS.find((p) => p.slug === slug || p.wpSlug === slug);

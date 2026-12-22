@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 import type { Product } from "@/types/store";
+import { fetchStoreProducts } from "@/lib/storeApi";
 import Navbar from "@/components/layout/Navbar";
 import CartDrawer from "@/components/layout/CartDrawer";
 import SearchModal from "@/components/layout/SearchModal";
@@ -19,14 +20,9 @@ export default function HomeClient() {
   // Refresh live stock & prices from WooCommerce Store API on mount
   useEffect(() => {
     let active = true;
-    fetch("/api/products")
-      .then((r) => r.json())
-      .then((data) => {
-        if (active && Array.isArray(data.products) && data.products.length > 0) {
-          setProducts(data.products);
-        }
-      })
-      .catch(() => {});
+    fetchStoreProducts().then((loaded) => {
+      if (active && loaded.length > 0) setProducts(loaded);
+    });
     return () => {
       active = false;
     };

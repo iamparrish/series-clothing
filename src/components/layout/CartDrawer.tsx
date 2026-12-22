@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { X, Minus, Plus, Trash2, Tag, ArrowRight, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
+import { validateStoreCoupon } from "@/lib/storeApi";
+import { assetUrl } from "@/lib/assets";
 
 export default function CartDrawer() {
   const {
@@ -47,19 +49,12 @@ export default function CartDrawer() {
     if (!code) return;
     setApplying(true);
     try {
-      const res = await fetch("/api/coupon", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, subtotal }),
-      });
-      const data = await res.json();
+      const data = await validateStoreCoupon(code, subtotal);
       if (data.valid) {
-        setCoupon(data.code, data.discountPercent, null);
+        setCoupon(data.code || code, data.discountPercent, null);
       } else {
         setCoupon(null, 0, data.message || "Invalid coupon code.");
       }
-    } catch {
-      setCoupon(null, 0, "Could not verify coupon right now.");
     } finally {
       setApplying(false);
     }
@@ -136,7 +131,7 @@ export default function CartDrawer() {
                     className="h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#432F2E]/15 bg-[#C4DAE8]/60"
                   >
                     <img
-                      src={item.image}
+                      src={assetUrl(item.image)}
                       alt={item.name}
                       className="h-full w-full object-cover"
                     />

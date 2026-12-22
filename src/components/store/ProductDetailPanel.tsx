@@ -20,6 +20,7 @@ import {
   ZoomOut,
   Check,
 } from "lucide-react";
+import { checkDeliveryPincode } from "@/lib/storeApi";
 import type { Product } from "@/types/store";
 import { CATALOG_PRODUCTS } from "@/data/catalog";
 import { useCartStore } from "@/store/useCartStore";
@@ -136,21 +137,12 @@ export default function ProductDetailPanel({
   async function handleCheckPincode(e: React.FormEvent) {
     e.preventDefault();
     setPinStatus({ loading: true });
-    try {
-      const res = await fetch(`/api/pincode?pincode=${encodeURIComponent(pincode.trim())}`);
-      const data = await res.json();
-      setPinStatus({
-        loading: false,
-        ok: Boolean(data.serviceable),
-        message: data.message,
-      });
-    } catch {
-      setPinStatus({
-        loading: false,
-        ok: false,
-        message: "Could not check pincode right now.",
-      });
-    }
+    const data = await checkDeliveryPincode(pincode);
+    setPinStatus({
+      loading: false,
+      ok: Boolean(data.serviceable),
+      message: data.message,
+    });
   }
 
   // Strictly compliant palette tokens
