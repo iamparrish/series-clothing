@@ -47,7 +47,7 @@ export default function ScrollEffectsBar() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll back to 3D Rack"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#FEEFB8]/30 bg-[#432F2E] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FEEFB8] shadow-xl transition-transform hover:-translate-y-0.5"
+          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#FEEFB8]/30 bg-[#432F2E] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#FEEFB8] shadow-xl transition-transform hover:-translate-y-0.5 sm:bottom-5 sm:right-5 sm:px-4 sm:py-2.5 sm:text-xs"
         >
           <ArrowUp className="h-3.5 w-3.5" />
           <span>3D Rack</span>

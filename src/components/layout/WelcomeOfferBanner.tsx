@@ -53,7 +53,7 @@ export default function WelcomeOfferBanner() {
   return (
     <aside
       aria-label="First order offer"
-      className="fixed bottom-4 left-4 z-30 max-w-xs rounded-2xl border border-[#432F2E]/30 bg-[#FEEFB8] p-4 text-[#432F2E] shadow-xl sm:bottom-6 sm:left-6"
+      className="fixed bottom-16 left-4 right-4 z-30 rounded-2xl border border-[#432F2E]/30 bg-[#FEEFB8] p-3.5 text-[#432F2E] shadow-xl sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs sm:p-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider">
