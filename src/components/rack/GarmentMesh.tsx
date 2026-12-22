@@ -4,7 +4,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useFrame, ThreeEvent } from "@react-three/fiber";
 import type { Product } from "@/types/store";
-import { createCurvedGarmentGeometry, getSharedHangerGeometry } from "./rackGeometry";
+import {
+  createCurvedGarmentGeometry,
+  getSharedHangerGeometry,
+  getSharedHookGeometry,
+} from "./rackGeometry";
 
 interface GarmentMeshProps {
   product: Product;
@@ -117,6 +121,7 @@ export default function GarmentMesh({
 
   const { geometry, baseZ } = useMemo(() => createCurvedGarmentGeometry(), []);
   const hangerGeo = useMemo(() => getSharedHangerGeometry(), []);
+  const hookGeo = useMemo(() => getSharedHookGeometry(), []);
 
   useEffect(() => {
     return () => {
@@ -233,6 +238,7 @@ export default function GarmentMesh({
 
   const activeTexture = showingBack && backTexture ? backTexture : frontTexture;
   const opacity = isAnySelected && !isSelected ? 0.26 : 1;
+  const garmentY = product.isHoodie ? -0.79 : -0.77;
 
   const handlePointerDown = (e: ThreeEvent<PointerEvent>) => {
     pointerDownPos.current = { x: e.clientX, y: e.clientY };
@@ -252,28 +258,37 @@ export default function GarmentMesh({
   return (
     <group ref={pivotRef} position={[baseX, 1.48, 0]}>
       <group ref={garmentGroupRef}>
-        {/* Boutique Hanger: Chrome Hook & Stem + Sculpted Chocopie Wood Bar tucked behind collar */}
+        {/* Boutique Hanger: Continuous Chrome Rail Hook, Brushed Collar Ferrule & Sculpted Chocopie Wood Body */}
         <group visible={!isSelected}>
-          {/* Brushed Chrome Rail Hook */}
-          <mesh position={[0, 0.018, 0]} rotation={[0, Math.PI / 2, 0]}>
-            <torusGeometry args={[0.042, 0.008, 12, 22, Math.PI * 1.45]} />
-            <meshStandardMaterial color="#EDF1F5" metalness={0.95} roughness={0.14} />
+          {/* Continuous Brushed Chrome Swivel Hook */}
+          <mesh geometry={hookGeo}>
+            <meshStandardMaterial color="#F2F5F8" metalness={0.96} roughness={0.12} />
           </mesh>
-          {/* Chrome Neck Stem */}
-          <mesh position={[0, -0.068, -0.008]}>
-            <cylinderGeometry args={[0.008, 0.008, 0.12, 10]} />
-            <meshStandardMaterial color="#DCE4EA" metalness={0.94} roughness={0.18} />
+          {/* Rounded Ball Tip on Hook Front End */}
+          <mesh position={[0, -0.018, 0.036]}>
+            <sphereGeometry args={[0.0095, 10, 10]} />
+            <meshStandardMaterial color="#F2F5F8" metalness={0.96} roughness={0.12} />
           </mesh>
-          {/* Matte Chocopie Boutique Shoulder Bar (sits cleanly behind neckline) */}
+          {/* Turned Chrome Collar Ferrule */}
+          <mesh position={[0, -0.111, 0.056]}>
+            <cylinderGeometry args={[0.011, 0.014, 0.018, 16]} />
+            <meshStandardMaterial color="#E4EAF0" metalness={0.95} roughness={0.16} />
+          </mesh>
+          {/* Warm Butter-Brass Hardware Ring */}
+          <mesh position={[0, -0.121, 0.056]}>
+            <cylinderGeometry args={[0.0155, 0.0155, 0.005, 16]} />
+            <meshStandardMaterial color="#FEEFB8" metalness={0.78} roughness={0.25} />
+          </mesh>
+          {/* Sculpted Chamfered Chocopie Wood Shoulder Bar */}
           <mesh geometry={hangerGeo}>
-            <meshStandardMaterial color="#432F2E" metalness={0.18} roughness={0.55} />
+            <meshStandardMaterial color="#432F2E" metalness={0.12} roughness={0.48} />
           </mesh>
         </group>
 
-        {/* Crisp Front Garment Mesh (collar tucked neatly over hanger shoulders) */}
+        {/* Crisp Front Garment Mesh (collar draped cleanly over hanger crown & shoulders) */}
         <mesh
           geometry={geometry}
-          position={[0, -0.77, 0.018]}
+          position={[0, garmentY, 0.018]}
           onPointerOver={(e) => {
             e.stopPropagation();
             if (!isAnySelected) {
@@ -311,7 +326,7 @@ export default function GarmentMesh({
         {activeTexture && isSelected && (
           <mesh
             geometry={geometry}
-            position={[0, -0.77, -0.022]}
+            position={[0, garmentY, -0.022]}
             scale={[0.94, 0.95, 1]}
           >
             <meshStandardMaterial
