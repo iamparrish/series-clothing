@@ -45,51 +45,48 @@ export function getSharedHookGeometry(): THREE.TubeGeometry {
     new THREE.Vector3(0, -0.072, 0.026),   // Forward sweep to match collar Z
     new THREE.Vector3(0, -0.114, 0.056),   // Seat vertically into ferrule collar
   ]);
-  cachedHookGeo = new THREE.TubeGeometry(hookCurve, 36, 0.0075, 12, false);
+  cachedHookGeo = new THREE.TubeGeometry(hookCurve, 36, 0.0085, 12, false);
   return cachedHookGeo;
 }
 
 /**
  * Sculpted flat-chamfered boutique Chocopie wooden hanger crown & shoulder blades,
- * shaped to hug inside the garment neckline and slope right behind the tee shoulders.
+ * shaped so the wooden center crown sits gracefully in the collar opening while the
+ * shoulder wings tuck completely underneath the tee shoulder seams (never poking above).
  */
 export function getSharedHangerGeometry(): THREE.BufferGeometry {
   if (cachedHangerGeo) return cachedHangerGeo;
 
   const shape = new THREE.Shape();
-  // Start at top center yoke crown and trace clockwise
-  shape.moveTo(-0.024, -0.114);
-  shape.quadraticCurveTo(0, -0.107, 0.024, -0.114);
-  // Right anatomical shoulder blade slope
-  shape.bezierCurveTo(0.11, -0.128, 0.24, -0.172, 0.345, -0.228);
-  // Rounded right shoulder end cap
-  shape.quadraticCurveTo(0.362, -0.242, 0.342, -0.258);
-  // Lower shoulder return curve
-  shape.bezierCurveTo(0.23, -0.212, 0.11, -0.168, 0.028, -0.156);
-  // Center neck arch underneath
-  shape.quadraticCurveTo(0, -0.152, -0.028, -0.156);
-  // Left shoulder lower return
-  shape.bezierCurveTo(-0.11, -0.168, -0.23, -0.212, -0.342, -0.258);
-  // Rounded left shoulder end cap
-  shape.quadraticCurveTo(-0.362, -0.242, -0.345, -0.228);
-  // Left upper shoulder slope back to center crown
-  shape.bezierCurveTo(-0.24, -0.172, -0.11, -0.128, -0.024, -0.114);
+  // Top center wooden collar yoke
+  shape.moveTo(-0.032, -0.118);
+  shape.quadraticCurveTo(0, -0.111, 0.032, -0.118);
+  // Steep anatomical drop cleanly under tee collar & shoulder seam
+  shape.bezierCurveTo(0.095, -0.138, 0.18, -0.195, 0.275, -0.258);
+  // Rounded inner shoulder end cap (stays inside tee sleeve width)
+  shape.quadraticCurveTo(0.288, -0.272, 0.27, -0.285);
+  // Lower contoured arch returning to center neck
+  shape.bezierCurveTo(0.18, -0.232, 0.095, -0.175, 0.032, -0.158);
+  shape.quadraticCurveTo(0, -0.154, -0.032, -0.158);
+  shape.bezierCurveTo(-0.095, -0.175, -0.18, -0.232, -0.27, -0.285);
+  shape.quadraticCurveTo(-0.288, -0.272, -0.275, -0.258);
+  shape.bezierCurveTo(-0.18, -0.195, -0.095, -0.138, -0.032, -0.118);
 
   const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.018,
+    depth: 0.016,
     bevelEnabled: true,
-    bevelThickness: 0.007,
-    bevelSize: 0.006,
+    bevelThickness: 0.006,
+    bevelSize: 0.005,
     bevelSegments: 3,
     curveSegments: 16,
   });
 
   // Center extrusion depth around Z=0 and bow gently toward chest shoulders (+Z at center)
-  geo.translate(0, 0, -0.009);
+  geo.translate(0, 0, -0.008);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
-    const normX = x / 0.36;
+    const normX = x / 0.29;
     const shoulderArchZ = (1 - normX * normX) * 0.056;
     pos.setZ(i, pos.getZ(i) + shoulderArchZ);
   }

@@ -266,23 +266,25 @@ export default function GarmentMesh({
           </mesh>
           {/* Rounded Ball Tip on Hook Front End */}
           <mesh position={[0, -0.018, 0.036]}>
-            <sphereGeometry args={[0.0095, 10, 10]} />
+            <sphereGeometry args={[0.0105, 10, 10]} />
             <meshStandardMaterial color="#F2F5F8" metalness={0.96} roughness={0.12} />
           </mesh>
           {/* Turned Chrome Collar Ferrule */}
-          <mesh position={[0, -0.111, 0.056]}>
-            <cylinderGeometry args={[0.011, 0.014, 0.018, 16]} />
+          <mesh position={[0, -0.114, 0.056]}>
+            <cylinderGeometry args={[0.012, 0.015, 0.02, 16]} />
             <meshStandardMaterial color="#E4EAF0" metalness={0.95} roughness={0.16} />
           </mesh>
           {/* Warm Butter-Brass Hardware Ring */}
-          <mesh position={[0, -0.121, 0.056]}>
-            <cylinderGeometry args={[0.0155, 0.0155, 0.005, 16]} />
+          <mesh position={[0, -0.125, 0.056]}>
+            <cylinderGeometry args={[0.0165, 0.0165, 0.005, 16]} />
             <meshStandardMaterial color="#FEEFB8" metalness={0.78} roughness={0.25} />
           </mesh>
-          {/* Sculpted Chamfered Chocopie Wood Shoulder Bar */}
-          <mesh geometry={hangerGeo}>
-            <meshStandardMaterial color="#432F2E" metalness={0.12} roughness={0.48} />
-          </mesh>
+          {/* Sculpted Chamfered Chocopie Wood Shoulder Bar (tees only; hoodies house shoulder bar inside hood) */}
+          {!product.isHoodie && (
+            <mesh geometry={hangerGeo}>
+              <meshStandardMaterial color="#432F2E" metalness={0.12} roughness={0.48} />
+            </mesh>
+          )}
         </group>
 
         {/* Crisp Front Garment Mesh (collar draped cleanly over hanger crown & shoulders) */}
