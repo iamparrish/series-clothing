@@ -75,15 +75,18 @@ function getCollectionStudioTheme(product: Product | null): {
   bg: string;
   isDark: boolean;
 } {
-  if (!product) return { bg: "#C4DAE8", isDark: false };
+  if (!product) return { bg: "#CCF6FF", isDark: false };
   const cols = product.collectionSlugs;
   if (cols.includes("meme-series") || cols.includes("hoodies")) {
-    return { bg: "#432F2E", isDark: true };
+    return { bg: "#240638", isDark: true };
   }
   if (cols.includes("quotes-series")) {
-    return { bg: "#FEEFB8", isDark: false };
+    return { bg: "#FFE28A", isDark: false };
   }
-  return { bg: "#C4DAE8", isDark: false };
+  if (cols.includes("women")) {
+    return { bg: "#FFD6CE", isDark: false };
+  }
+  return { bg: "#CCF6FF", isDark: false };
 }
 
 export default function RackStudio({
@@ -473,7 +476,7 @@ export default function RackStudio({
   if (!webglSupported) {
     return (
       <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
-        <div className="mb-8 rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] p-6 text-[#432F2E]">
+        <div className="mb-8 rounded-3xl border border-[#1B0633]/20 bg-[#FFD166] p-6 text-[#1B0633]">
           <p className="text-xs font-bold uppercase tracking-widest">2D Storefront Mode</p>
           <h1 className="font-heading mt-1 text-3xl font-black sm:text-5xl">
             {BRAND_CONFIG.headline}
@@ -497,14 +500,14 @@ export default function RackStudio({
       aria-label="SERIES 3D Virtual Clothing Rack Studio"
       data-surface={studioTheme.isDark ? "dark" : "light"}
       style={{ backgroundColor: studioTheme.bg }}
-      className="relative h-[86vh] min-h-[580px] max-h-[860px] w-full overflow-hidden border-b border-[#432F2E]/15 transition-colors duration-700"
+      className="relative h-[86vh] min-h-[580px] max-h-[860px] w-full overflow-hidden border-b border-[#1B0633]/15 transition-colors duration-700"
     >
       {/* Opening Butter Screen Overlay (steps 1 -> 2) */}
       {!introDone && introStage === "butter" && (
-        <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-[#FEEFB8] text-[#432F2E] transition-opacity duration-500">
+        <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-[#FFD166] text-[#1B0633] transition-opacity duration-500">
           <span
             aria-hidden="true"
-            className="inline-block h-14 w-48 animate-pulse bg-[#432F2E]"
+            className="inline-block h-14 w-48 animate-pulse bg-[#1B0633]"
             style={{
               WebkitMaskImage: `url(${BRAND_CONFIG.logoPath})`,
               maskImage: `url(${BRAND_CONFIG.logoPath})`,
@@ -522,7 +525,7 @@ export default function RackStudio({
           <button
             type="button"
             onClick={skipIntro}
-            className="mt-8 rounded-full border border-[#432F2E]/35 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+            className="mt-8 rounded-full border border-[#1B0633]/35 px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider hover:bg-[#1B0633] hover:text-[#FFD166]"
           >
             Skip Intro
           </button>
@@ -533,8 +536,19 @@ export default function RackStudio({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-3 z-10 rounded-3xl border transition-colors duration-700 sm:inset-5 ${
-          studioTheme.isDark ? "border-[#FEEFB8]/15" : "border-[#432F2E]/12"
+          studioTheme.isDark ? "border-[#FFD166]/20" : "border-[#7B2CBF]/25"
         }`}
+      />
+
+      {/* Ambient 5-Color Synthwave Studio Spotlight Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-80"
+        style={{
+          background: studioTheme.isDark
+            ? "radial-gradient(circle at 30% 35%, rgba(255,46,147,0.22), transparent 50%), radial-gradient(circle at 75% 60%, rgba(0,229,255,0.16), transparent 52%)"
+            : "radial-gradient(circle at 22% 32%, rgba(0,229,255,0.28), transparent 46%), radial-gradient(circle at 52% 45%, rgba(123,44,191,0.14), transparent 52%), radial-gradient(circle at 80% 30%, rgba(255,46,147,0.16), transparent 44%), radial-gradient(circle at 70% 80%, rgba(255,107,87,0.16), transparent 46%)",
+        }}
       />
 
       {/* Giant Faded Parallax Wordmark Behind Rack (scrolls + drags in 3D depth) */}
@@ -550,7 +564,7 @@ export default function RackStudio({
             opacity: uiOpacity,
           }}
           className={`font-heading whitespace-nowrap px-6 text-center text-[17vw] font-black leading-none tracking-tighter transition-colors duration-700 sm:text-[14vw] ${
-            studioTheme.isDark ? "text-[#FEEFB8]/[0.07]" : "text-[#432F2E]/[0.07]"
+            studioTheme.isDark ? "text-[#FFD166]/[0.08]" : "text-[#7B2CBF]/[0.09]"
           }`}
         >
           {selectedProduct ? selectedProduct.name.split("–")[0].trim() : "SERIES"}
@@ -566,14 +580,14 @@ export default function RackStudio({
           <div>
             <p
               className={`text-[10px] font-bold uppercase tracking-[0.26em] ${
-                studioTheme.isDark ? "text-[#FEEFB8]/70" : "text-[#432F2E]/70"
+                studioTheme.isDark ? "text-[#FFD166]/70" : "text-[#1B0633]/70"
               }`}
             >
               Indian Streetwear Studio
             </p>
             <h1
               className={`font-heading text-xl font-black tracking-tight sm:text-3xl ${
-                studioTheme.isDark ? "text-[#FEEFB8]" : "text-[#432F2E]"
+                studioTheme.isDark ? "text-[#FFD166]" : "text-[#1B0633]"
               }`}
             >
               {BRAND_CONFIG.headline}
@@ -585,7 +599,7 @@ export default function RackStudio({
               <button
                 type="button"
                 onClick={skipIntro}
-                className="rounded-full border border-[#432F2E]/30 bg-[#FEEFB8] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#432F2E]"
+                className="rounded-full border border-[#1B0633]/30 bg-[#FFD166] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#1B0633]"
               >
                 Skip Intro
               </button>
@@ -594,8 +608,8 @@ export default function RackStudio({
               href="/shop"
               className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
                 studioTheme.isDark
-                  ? "bg-[#FEEFB8] text-[#432F2E]"
-                  : "bg-[#432F2E] text-[#FEEFB8]"
+                  ? "bg-[#FFD166] text-[#1B0633]"
+                  : "bg-[#1B0633] text-[#FFD166]"
               }`}
             >
               2D Grid ({products.length})
@@ -615,13 +629,13 @@ export default function RackStudio({
                   onClick={() => onCollectionChange(tab.slug)}
                   className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
                     active
-                      ? "bg-[#432F2E] text-[#FEEFB8] shadow-sm"
-                      : "border border-[#432F2E]/20 bg-[#FEEFB8]/75 text-[#432F2E] hover:bg-[#FEEFB8]"
+                      ? "bg-[#1B0633] text-[#FFD166] shadow-sm"
+                      : "border border-[#1B0633]/20 bg-[#FFD166]/75 text-[#1B0633] hover:bg-[#FFD166]"
                   }`}
                 >
                   {tab.label}
                   {tab.comingSoon && (
-                    <span className="ml-1.5 rounded-full bg-[#432F2E]/15 px-1.5 py-0.5 text-[9px] uppercase">
+                    <span className="ml-1.5 rounded-full bg-[#FF2E93] px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-white">
                       Soon
                     </span>
                   )}
@@ -635,12 +649,12 @@ export default function RackStudio({
       {/* Coming Soon Overlay for Winter Drops / Go-Fit */}
       {isComingSoon ? (
         <div className="relative z-20 flex h-[60%] items-center justify-center px-6">
-          <div className="max-w-md rounded-3xl border border-[#432F2E]/25 bg-[#FEEFB8] p-8 text-center text-[#432F2E] shadow-xl">
+          <div className="max-w-md rounded-3xl border border-[#1B0633]/25 bg-[#FFD166] p-8 text-center text-[#1B0633] shadow-xl">
             <Sparkles className="mx-auto h-7 w-7" />
             <h2 className="font-heading mt-3 text-2xl font-black">
               {activeCollection === "winter-drops" ? "Winter Drops" : "Go-Fit Series"} — Coming Soon
             </h2>
-            <p className="mt-2 text-sm text-[#432F2E]/80">
+            <p className="mt-2 text-sm text-[#1B0633]/80">
               {activeCollection === "winter-drops"
                 ? "This seasonal drop is preparing for the rail. Explore our 8 heavyweight Hoodies live now."
                 : "Go-Fit Series has no live products yet on seriesclothing.com. Check back soon or explore our live drops."}
@@ -650,7 +664,7 @@ export default function RackStudio({
                 <button
                   type="button"
                   onClick={() => onCollectionChange("hoodies")}
-                  className="rounded-full bg-[#432F2E] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FEEFB8]"
+                  className="rounded-full bg-[#1B0633] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFD166]"
                 >
                   Browse 8 Hoodies
                 </button>
@@ -658,7 +672,7 @@ export default function RackStudio({
               <button
                 type="button"
                 onClick={() => onCollectionChange("all")}
-                className="rounded-full border border-[#432F2E] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#432F2E]"
+                className="rounded-full border border-[#1B0633] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#1B0633]"
               >
                 Back to Full Rack
               </button>
@@ -748,7 +762,7 @@ export default function RackStudio({
           <button
             type="button"
             onClick={() => openProductView(spotlightProduct)}
-            className="pointer-events-auto flex items-center gap-3 rounded-full border border-[#432F2E]/25 bg-[#FEEFB8]/95 px-4 py-2 text-left text-[#432F2E] shadow-lg backdrop-blur-sm transition-transform hover:scale-[1.02]"
+            className="pointer-events-auto flex items-center gap-3 rounded-full border border-[#1B0633]/25 bg-[#FFD166]/95 px-4 py-2 text-left text-[#1B0633] shadow-lg backdrop-blur-sm transition-transform hover:scale-[1.02]"
           >
             <div className="min-w-0">
               <p className="max-w-[200px] truncate text-xs font-extrabold sm:max-w-[280px]">
@@ -763,7 +777,7 @@ export default function RackStudio({
                 )}
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#432F2E] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FEEFB8]">
+            <span className="shrink-0 rounded-full bg-[#1B0633] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FFD166]">
               Inspect
             </span>
           </button>
@@ -781,7 +795,7 @@ export default function RackStudio({
               type="button"
               onClick={() => stepRack(-1)}
               aria-label="Slide rack left"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#432F2E]/30 bg-[#FEEFB8] text-[#432F2E] shadow-md transition-transform hover:scale-105"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1B0633]/30 bg-[#FFD166] text-[#1B0633] shadow-md transition-transform hover:scale-105"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -789,13 +803,13 @@ export default function RackStudio({
               type="button"
               onClick={() => stepRack(1)}
               aria-label="Slide rack right"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#432F2E]/30 bg-[#FEEFB8] text-[#432F2E] shadow-md transition-transform hover:scale-105"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#1B0633]/30 bg-[#FFD166] text-[#1B0633] shadow-md transition-transform hover:scale-105"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
           </div>
 
-          <div className="hidden items-center gap-3 rounded-full border border-[#432F2E]/20 bg-[#FEEFB8]/90 px-4 py-1.5 text-xs font-semibold text-[#432F2E] backdrop-blur-sm md:flex pointer-events-auto">
+          <div className="hidden items-center gap-3 rounded-full border border-[#1B0633]/20 bg-[#FFD166]/90 px-4 py-1.5 text-xs font-semibold text-[#1B0633] backdrop-blur-sm md:flex pointer-events-auto">
             <span>
               Piece {Math.max(1, centerIdx + 1)}/{filteredProducts.length}
             </span>
@@ -810,7 +824,7 @@ export default function RackStudio({
                 targetOffsetRef.current = idx * itemSpacing;
                 velocityRef.current = 0;
               }}
-              className="h-1.5 w-28 cursor-pointer accent-[#432F2E]"
+              className="h-1.5 w-28 cursor-pointer accent-[#1B0633]"
             />
             <span className="opacity-75">Drag or Click</span>
           </div>
@@ -818,7 +832,7 @@ export default function RackStudio({
           <button
             type="button"
             onClick={onExploreBelow}
-            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[#432F2E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FEEFB8] shadow-md transition-transform hover:translate-y-0.5"
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-[#1B0633] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFD166] shadow-md transition-transform hover:translate-y-0.5"
           >
             <span>Explore Store</span>
             <ArrowDown className="h-3.5 w-3.5" />
@@ -829,7 +843,7 @@ export default function RackStudio({
       {/* Selected Product Controls (Drag-to-tilt hint on left) */}
       {selectedProduct && (
         <>
-          <div className="pointer-events-none absolute bottom-5 left-6 z-20 hidden items-center gap-2 rounded-full border border-current/25 bg-[#FEEFB8]/90 px-4 py-1.5 text-xs font-semibold text-[#432F2E] lg:flex">
+          <div className="pointer-events-none absolute bottom-5 left-6 z-20 hidden items-center gap-2 rounded-full border border-current/25 bg-[#FFD166]/90 px-4 py-1.5 text-xs font-semibold text-[#1B0633] lg:flex">
             <RotateCw className="h-3.5 w-3.5" />
             <span>Drag garment to tilt · Scroll to zoom · Esc to return</span>
           </div>

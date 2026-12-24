@@ -53,7 +53,7 @@ export default function WelcomeOfferBanner() {
   return (
     <aside
       aria-label="First order offer"
-      className="fixed bottom-16 left-4 right-4 z-30 rounded-2xl border border-[#432F2E]/30 bg-[#FEEFB8] p-3.5 text-[#432F2E] shadow-xl sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs sm:p-4"
+      className="fixed bottom-16 left-4 right-4 z-30 rounded-2xl border border-[#1B0633]/30 bg-[#FFD166] p-3.5 text-[#1B0633] shadow-xl sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-xs sm:p-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider">
@@ -64,21 +64,21 @@ export default function WelcomeOfferBanner() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss offer"
-          className="rounded-full p-1 hover:bg-[#432F2E]/10"
+          className="rounded-full p-1 hover:bg-[#1B0633]/10"
         >
           <X className="h-3.5 w-3.5" />
         </button>
       </div>
       <p className="mt-1.5 text-sm font-bold leading-snug">
         Get 10% off your first SERIES drop with code{" "}
-        <span className="rounded-md bg-[#432F2E] px-1.5 py-0.5 text-xs text-[#FEEFB8]">
+        <span className="rounded-md bg-[#1B0633] px-1.5 py-0.5 text-xs text-[#FFD166]">
           WELCOME10
         </span>
       </p>
       <button
         type="button"
         onClick={applyAndCopy}
-        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#432F2E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443]"
+        className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1B0633] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF]"
       >
         {copied ? (
           <>

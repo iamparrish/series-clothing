@@ -277,12 +277,12 @@ export default function GarmentMesh({
           {/* Warm Butter-Brass Hardware Ring */}
           <mesh position={[0, -0.125, 0.056]}>
             <cylinderGeometry args={[0.0165, 0.0165, 0.005, 16]} />
-            <meshStandardMaterial color="#FEEFB8" metalness={0.78} roughness={0.25} />
+            <meshStandardMaterial color="#FFD166" metalness={0.78} roughness={0.25} />
           </mesh>
           {/* Sculpted Chamfered Chocopie Wood Shoulder Bar (tees only; hoodies house shoulder bar inside hood) */}
           {!product.isHoodie && (
             <mesh geometry={hangerGeo}>
-              <meshStandardMaterial color="#432F2E" metalness={0.12} roughness={0.48} />
+              <meshStandardMaterial color="#1B0633" metalness={0.12} roughness={0.48} />
             </mesh>
           )}
         </group>
@@ -320,7 +320,7 @@ export default function GarmentMesh({
               opacity={opacity}
             />
           ) : (
-            <meshStandardMaterial color="#FEEFB8" transparent opacity={0.35} />
+            <meshStandardMaterial color="#FFD166" transparent opacity={0.35} />
           )}
         </mesh>
 
@@ -333,7 +333,7 @@ export default function GarmentMesh({
           >
             <meshStandardMaterial
               map={activeTexture}
-              color="#665756"
+              color="#4A2574"
               transparent
               alphaTest={0.5}
               roughness={0.95}

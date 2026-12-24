@@ -1,6 +1,6 @@
-:HL["/series-clothing/_next/static/chunks/0l7c-yllax8ef.css","style"]
+:HL["/series-clothing/_next/static/chunks/1t8nrzsuct331.css","style"]
 :HL["/series-clothing/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/series-clothing/_next/static/media/d90dd95b053d9495-s.p.3r2y_bth_sjsm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"returns","h":96,"c":"$Q2"}]]
-0:{"b":"-xsn-_zj8h9YRBC6GjRs9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"NPk51YVV74xl9_rOhAFj5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

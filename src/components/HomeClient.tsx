@@ -34,7 +34,7 @@ export default function HomeClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#C4DAE8] text-[#432F2E]">
+    <div className="min-h-screen bg-[#D2F7FF] text-[#1B0633]">
       <Navbar
         onSelectCollection={(slug) => {
           setActiveCollection(slug);

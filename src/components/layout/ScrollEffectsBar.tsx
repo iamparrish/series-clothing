@@ -36,7 +36,7 @@ export default function ScrollEffectsBar() {
         className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[3px] bg-transparent"
       >
         <div
-          className="h-full origin-left bg-[#432F2E] transition-transform duration-75"
+          className="h-full origin-left bg-[#1B0633] transition-transform duration-75"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -47,7 +47,7 @@ export default function ScrollEffectsBar() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll back to 3D Rack"
-          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#FEEFB8]/30 bg-[#432F2E] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#FEEFB8] shadow-xl transition-transform hover:-translate-y-0.5 sm:bottom-5 sm:right-5 sm:px-4 sm:py-2.5 sm:text-xs"
+          className="fixed bottom-3 right-3 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#FFD166]/30 bg-[#1B0633] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-[#FFD166] shadow-xl transition-transform hover:-translate-y-0.5 sm:bottom-5 sm:right-5 sm:px-4 sm:py-2.5 sm:text-xs"
         >
           <ArrowUp className="h-3.5 w-3.5" />
           <span>3D Rack</span>

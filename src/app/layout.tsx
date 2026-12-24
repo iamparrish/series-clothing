@@ -73,7 +73,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${bodoni.variable} ${jakarta.variable}`}>
-      <body className="font-body bg-[#C4DAE8] text-[#432F2E] antialiased selection:bg-[#432F2E] selection:text-[#FEEFB8]">
+      <body className="font-body bg-[#D2F7FF] text-[#1B0633] antialiased selection:bg-[#1B0633] selection:text-[#FFD166]">
         {children}
         <Analytics />
       </body>

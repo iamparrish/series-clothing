@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --series-blue: #C4DAE8;
-  --series-blue-soft: #D7E6F0;
-  --series-blue-deep: #AECADF;
-  --series-butter: #FEEFB8;
-  --series-butter-soft: #FFF7D6;
-  --series-butter-deep: #F3DF99;
-  --series-chocopie: #432F2E;
-  --series-chocopie-soft: #5C4443;
-  --series-chocopie-muted: rgba(67, 47, 46, 0.72);
-  --series-border: rgba(67, 47, 46, 0.16);
-  --series-border-strong: rgba(67, 47, 46, 0.32);
+  --series-electric-blue: #00E5FF;
+  --series-electric-blue-soft: #D2F7FF;
+  --series-electric-blue-deep: #9BE8FF;
+  --series-neon-violet: #7B2CBF;
+  --series-neon-violet-dark: #1B0633;
+  --series-vice-pink: #FF2E93;
+  --series-sunset-coral: #FF6B57;
+  --series-golden-hour: #FFD166;
+  --series-golden-hour-soft: #FFE8A3;
+  --series-border: rgba(27, 6, 51, 0.16);
+  --series-border-strong: rgba(27, 6, 51, 0.32);
 }
 
 * {
@@ -22,8 +22,8 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--series-blue);
-  color: var(--series-chocopie);
+  background-color: var(--series-electric-blue-soft);
+  color: var(--series-neon-violet-dark);
   font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   overflow-x: hidden;
@@ -41,15 +41,15 @@ body {
   font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Visible accessible focus ring using Chocopie/Butter */
+/* Visible accessible focus ring using Vice Pink / Golden Hour */
 :focus-visible {
-  outline: 2px solid var(--series-chocopie);
+  outline: 2px solid var(--series-vice-pink);
   outline-offset: 2px;
 }
 
 .bg-chocopie :focus-visible,
 [data-surface="dark"] :focus-visible {
-  outline: 2px solid var(--series-butter);
+  outline: 2px solid var(--series-golden-hour);
   outline-offset: 2px;
 }
 
@@ -60,16 +60,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--series-blue-soft);
+  background: var(--series-electric-blue-soft);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(67, 47, 46, 0.35);
+  background: rgba(123, 44, 191, 0.45);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--series-chocopie);
+  background: var(--series-vice-pink);
 }
 
 .no-scrollbar::-webkit-scrollbar {

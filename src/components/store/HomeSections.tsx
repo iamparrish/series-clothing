@@ -134,9 +134,9 @@ export default function HomeSections({
   }
 
   return (
-    <div ref={rootRef} className="bg-[#C4DAE8] text-[#432F2E]">
+    <div ref={rootRef} className="bg-[#D2F7FF] text-[#1B0633]">
       {/* Continuous Editorial Streetwear Marquee Strip */}
-      <div className="overflow-hidden border-b border-[#432F2E]/15 bg-[#432F2E] py-3 text-[#FEEFB8]">
+      <div className="overflow-hidden border-b border-[#1B0633]/15 bg-[#1B0633] py-3 text-[#FFD166]">
         <div className="animate-series-marquee items-center gap-8 text-[11px] font-bold uppercase tracking-[0.26em]">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
@@ -159,11 +159,11 @@ export default function HomeSections({
       <section
         id="new-arrivals"
         data-scroll-reveal
-        className="mx-auto max-w-[1440px] border-b border-[#432F2E]/15 px-4 py-14 sm:px-6 lg:px-10"
+        className="mx-auto max-w-[1440px] border-b border-[#1B0633]/15 px-4 py-14 sm:px-6 lg:px-10"
       >
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B0633]/70">
               Latest Releases
             </p>
             <h2 className="font-heading mt-1 text-3xl font-black sm:text-4xl">
@@ -172,7 +172,7 @@ export default function HomeSections({
           </div>
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#432F2E] px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1B0633] px-4 py-2 text-xs font-bold uppercase tracking-wider transition-colors hover:bg-[#1B0633] hover:text-[#FFD166]"
           >
             View All Drops <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -188,11 +188,11 @@ export default function HomeSections({
       </section>
 
       {/* 2. Collection Highlights: Series Essentials, Meme Series, Quotes Series */}
-      <section className="border-b border-[#432F2E]/15 bg-[#FEEFB8] py-16">
+      <section className="border-b border-[#1B0633]/15 bg-[#FFD6CE] py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#7B2CBF]">
                 Curated Capsules
               </p>
               <h2 className="font-heading mt-1 text-3xl font-black sm:text-4xl">
@@ -202,13 +202,13 @@ export default function HomeSections({
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/collections/women"
-                className="rounded-full border border-[#432F2E]/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+                className="rounded-full border border-[#1B0633]/30 bg-[#FFD166] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1B0633] hover:bg-[#FF2E93] hover:text-white"
               >
                 Women ({products.filter((p) => p.collectionSlugs.includes("women")).length})
               </Link>
               <Link
                 href="/collections/hoodies"
-                className="rounded-full border border-[#432F2E]/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+                className="rounded-full border border-[#1B0633]/30 bg-[#D2F7FF] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#1B0633] hover:bg-[#1B0633] hover:text-[#FFD166]"
               >
                 Hoodies ({products.filter((p) => p.collectionSlugs.includes("hoodies")).length})
               </Link>
@@ -219,7 +219,7 @@ export default function HomeSections({
             {COLLECTION_HIGHLIGHTS.map((col) => (
               <article
                 key={col.slug}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#432F2E]/20 bg-[#C4DAE8] shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-[#1B0633]/20 bg-[#D2F7FF] shadow-sm transition-shadow duration-300 hover:border-[#FF2E93]/50 hover:shadow-xl"
               >
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <img
@@ -232,18 +232,18 @@ export default function HomeSections({
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#432F2E]/70">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-[#1B0633]/70">
                       {col.subtitle}
                     </p>
                     <h3 className="font-heading mt-1 text-2xl font-black">{col.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#432F2E]/85">
+                    <p className="mt-2 text-sm leading-relaxed text-[#1B0633]/85">
                       {col.description}
                     </p>
                   </div>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Link
                       href={`/collections/${col.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#432F2E] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#1B0633] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF]"
                     >
                       {col.cta} <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -253,7 +253,7 @@ export default function HomeSections({
                         onSelectCollectionForRack(col.slug);
                         window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
-                      className="rounded-full border border-[#432F2E]/35 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-[#432F2E]/10"
+                      className="rounded-full border border-[#1B0633]/35 px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-[#1B0633]/10"
                     >
                       Load on 3D Rack
                     </button>
@@ -266,10 +266,10 @@ export default function HomeSections({
       </section>
 
       {/* 3. Full Catalogue 2D Grid */}
-      <section data-scroll-reveal className="mx-auto max-w-[1440px] border-b border-[#432F2E]/15 px-4 py-16 sm:px-6 lg:px-10">
+      <section data-scroll-reveal className="mx-auto max-w-[1440px] border-b border-[#1B0633]/15 px-4 py-16 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B0633]/70">
               Complete Live Catalogue ({products.length} Pieces)
             </p>
             <h2 className="font-heading mt-1 text-3xl font-black sm:text-4xl">
@@ -292,8 +292,8 @@ export default function HomeSections({
                 onClick={() => setGridCollection(f.slug)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
                   gridCollection === f.slug
-                    ? "bg-[#432F2E] text-[#FEEFB8]"
-                    : "border border-[#432F2E]/25 bg-[#FEEFB8]/75 text-[#432F2E]"
+                    ? "bg-[#1B0633] text-[#FFD166]"
+                    : "border border-[#1B0633]/25 bg-[#FFD166]/75 text-[#1B0633]"
                 }`}
               >
                 {f.label}
@@ -304,7 +304,7 @@ export default function HomeSections({
               aria-label="Sort products"
               value={gridSort}
               onChange={(e) => setGridSort(e.target.value as typeof gridSort)}
-              className="rounded-full border border-[#432F2E]/25 bg-[#FEEFB8] px-3.5 py-1.5 text-xs font-bold text-[#432F2E]"
+              className="rounded-full border border-[#1B0633]/25 bg-[#FFD166] px-3.5 py-1.5 text-xs font-bold text-[#1B0633]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -323,7 +323,7 @@ export default function HomeSections({
           <div className="mt-8 text-center">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 rounded-full bg-[#432F2E] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1B0633] px-7 py-3 text-xs font-extrabold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF]"
             >
               View All {gridProducts.length} Products in Shop All <ArrowRight className="h-4 w-4" />
             </Link>
@@ -332,11 +332,11 @@ export default function HomeSections({
       </section>
 
       {/* 4. Real Customer Reviews + Live Review Video */}
-      <section data-scroll-reveal className="border-b border-[#432F2E]/15 bg-[#FEEFB8] py-16">
+      <section data-scroll-reveal className="border-b border-[#1B0633]/15 bg-[#FFD166] py-16">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B0633]/70">
                 Verified Google Reviews · seriesclothing.com
               </p>
               <h2 className="font-heading mt-1 text-3xl font-black sm:text-4xl">
@@ -346,10 +346,10 @@ export default function HomeSections({
                 {LIVE_REVIEWS.map((rev) => (
                   <article
                     key={rev.id}
-                    className="flex flex-col justify-between rounded-3xl border border-[#432F2E]/20 bg-[#C4DAE8]/75 p-5"
+                    className="flex flex-col justify-between rounded-3xl border border-[#1B0633]/20 bg-[#D2F7FF]/75 p-5"
                   >
                     <div>
-                      <div className="flex gap-0.5 text-[#432F2E]" aria-label={`${rev.rating} out of 5 stars`}>
+                      <div className="flex gap-0.5 text-[#FF6B57]" aria-label={`${rev.rating} out of 5 stars`}>
                         {Array.from({ length: rev.rating }).map((_, i) => (
                           <Star key={i} className="h-4 w-4 fill-current" />
                         ))}
@@ -358,11 +358,11 @@ export default function HomeSections({
                         &ldquo;{rev.text}&rdquo;
                       </p>
                     </div>
-                    <div className="mt-4 border-t border-[#432F2E]/15 pt-3">
+                    <div className="mt-4 border-t border-[#1B0633]/15 pt-3">
                       <p className="text-xs font-extrabold uppercase tracking-wider">
                         {rev.author}
                       </p>
-                      <p className="text-[11px] text-[#432F2E]/70">{rev.source}</p>
+                      <p className="text-[11px] text-[#1B0633]/70">{rev.source}</p>
                     </div>
                   </article>
                 ))}
@@ -370,7 +370,7 @@ export default function HomeSections({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-[#432F2E]/25 bg-[#432F2E] p-3 text-[#FEEFB8] shadow-xl">
+              <div className="overflow-hidden rounded-3xl border border-[#1B0633]/25 bg-[#1B0633] p-3 text-[#FFD166] shadow-xl">
                 <div className="mb-2 flex items-center justify-between px-2 pt-1 text-xs font-bold uppercase tracking-wider">
                   <span className="inline-flex items-center gap-1.5">
                     <Play className="h-3.5 w-3.5" /> Customer Review Reel
@@ -381,7 +381,7 @@ export default function HomeSections({
                   controls
                   preload="metadata"
                   playsInline
-                  className="aspect-[9/12] max-h-[420px] w-full rounded-2xl bg-[#432F2E] object-cover"
+                  className="aspect-[9/12] max-h-[420px] w-full rounded-2xl bg-[#1B0633] object-cover"
                 >
                   <source src={BRAND_CONFIG.reviewVideoPath} type="video/mp4" />
                   Your browser does not support video playback.
@@ -394,17 +394,17 @@ export default function HomeSections({
 
       {/* 5. Join the Series Community */}
       <section data-scroll-reveal className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
-        <div className="rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] px-6 py-12 text-center shadow-sm sm:px-12">
-          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#432F2E]/70">
+        <div className="rounded-3xl border border-[#1B0633]/20 bg-gradient-to-br from-[#FFD166] via-[#FFE099] to-[#FF9B8C] px-6 py-12 text-center shadow-sm sm:px-12">
+          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#1B0633]/70">
             Early Access to Limited Drops
           </p>
           <h2 className="font-heading mt-2 text-3xl font-black sm:text-5xl">
             Join the Series Community
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-[#432F2E]/85">
+          <p className="mx-auto mt-3 max-w-lg text-sm text-[#1B0633]/85">
             Unlock early access to limited drops, restock alerts, and{" "}
             <strong>10% off your first order</strong> with code{" "}
-            <span className="rounded-md bg-[#432F2E] px-2 py-0.5 text-xs font-bold text-[#FEEFB8]">
+            <span className="rounded-md bg-[#1B0633] px-2 py-0.5 text-xs font-bold text-[#FFD166]">
               WELCOME10
             </span>
             .
@@ -415,7 +415,7 @@ export default function HomeSections({
             className="mx-auto mt-6 flex max-w-md flex-col gap-2.5 sm:flex-row"
           >
             <div className="relative flex-1">
-              <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#432F2E]/60" />
+              <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1B0633]/60" />
               <input
                 type="email"
                 required
@@ -423,13 +423,13 @@ export default function HomeSections({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
                 aria-label="Email address for early access"
-                className="h-12 w-full rounded-full border border-[#432F2E]/30 bg-[#C4DAE8]/45 pl-11 pr-4 text-sm font-medium text-[#432F2E] placeholder:text-[#432F2E]/60"
+                className="h-12 w-full rounded-full border border-[#1B0633]/30 bg-[#D2F7FF]/45 pl-11 pr-4 text-sm font-medium text-[#1B0633] placeholder:text-[#1B0633]/60"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="h-12 rounded-full bg-[#432F2E] px-7 text-xs font-extrabold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443] disabled:opacity-50"
+              className="h-12 rounded-full bg-[#1B0633] px-7 text-xs font-extrabold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF] disabled:opacity-50"
             >
               {submitting ? "Joining..." : "Join Now"}
             </button>

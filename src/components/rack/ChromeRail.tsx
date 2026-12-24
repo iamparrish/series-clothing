@@ -50,8 +50,8 @@ export default function ChromeRail({
       <Environment resolution={128}>
         <Lightformer
           form="rect"
-          intensity={1.8}
-          color="#C4DAE8"
+          intensity={1.7}
+          color="#00E5FF"
           scale={[16, 8, 1]}
           position={[0, 4, 4]}
           target={[0, 0, 0]}
@@ -59,15 +59,15 @@ export default function ChromeRail({
         <Lightformer
           form="rect"
           intensity={1.5}
-          color="#FEEFB8"
+          color="#FFD166"
           scale={[10, 6, 1]}
           position={[-6, 2, 3]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="rect"
-          intensity={1.4}
-          color="#FFFFFF"
+          intensity={1.3}
+          color="#FF2E93"
           scale={[14, 2, 1]}
           position={[4, 5, -3]}
           target={[0, 0, 0]}
@@ -88,11 +88,11 @@ export default function ChromeRail({
       {studioLights}
 
       {/* Calibrated Studio Lighting (ensures true bright whites & crisp shadows) */}
-      <hemisphereLight args={["#FFFFFF", isDarkTheme ? "#432F2E" : "#C4DAE8", 1.35]} />
+      <hemisphereLight args={["#FFFFFF", isDarkTheme ? "#1B0633" : "#D2F7FF", 1.35]} />
       <ambientLight intensity={1.25} color="#FFFFFF" />
       <directionalLight position={[-4, 5.5, 5.5]} intensity={1.35} color="#FFFDF8" />
       <directionalLight position={[0, 1.4, 7]} intensity={1.25} color="#FFFFFF" />
-      <directionalLight position={[4.5, 2.5, 3]} intensity={0.6} color="#C4DAE8" />
+      <directionalLight position={[4.5, 2.5, 3]} intensity={0.65} color="#FF6B57" />
 
       {/* Dynamic Warm Studio Spotlight following active garment */}
       <pointLight
@@ -101,7 +101,7 @@ export default function ChromeRail({
         intensity={1.45}
         distance={6.5}
         decay={2}
-        color="#FEEFB8"
+        color="#FFD166"
       />
 
       {/* Subtle Floating Dust Particles */}
@@ -112,8 +112,8 @@ export default function ChromeRail({
           position={[0, 0.2, 0.4]}
           size={1.4}
           speed={0.18}
-          opacity={0.3}
-          color={isDarkTheme ? "#FEEFB8" : "#432F2E"}
+          opacity={0.35}
+          color={isDarkTheme ? "#00E5FF" : "#FF2E93"}
         />
       )}
 
@@ -133,23 +133,23 @@ export default function ChromeRail({
         <group position={[0, barY + 0.42, 0.35]} scale={[railScaleX, 1, 1]}>
           <mesh rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.013, 0.013, halfSpan * 1.65, 14]} />
-            <meshStandardMaterial color="#432F2E" metalness={0.55} roughness={0.35} />
+            <meshStandardMaterial color="#1B0633" metalness={0.55} roughness={0.35} />
           </mesh>
           {/* Left & Right Accent Spot Cans with Subtle Volumetric Light Cones */}
           {[-halfSpan * 0.55, 0, halfSpan * 0.55].map((lx, i) => (
             <group key={i} position={[lx, -0.05, 0]}>
               <mesh rotation={[0.35, 0, 0]}>
                 <cylinderGeometry args={[0.032, 0.044, 0.1, 14]} />
-                <meshStandardMaterial color="#432F2E" metalness={0.5} roughness={0.4} />
+                <meshStandardMaterial color="#1B0633" metalness={0.5} roughness={0.4} />
               </mesh>
               <mesh position={[0, -0.048, 0.015]} rotation={[0.35, 0, 0]}>
                 <circleGeometry args={[0.032, 14]} />
-                <meshBasicMaterial color="#FEEFB8" />
+                <meshBasicMaterial color="#FFD166" />
               </mesh>
               <mesh position={[0, -1.35, -0.25]} rotation={[0.14, 0, 0]}>
                 <coneGeometry args={[0.92, 2.6, 20, 1, true]} />
                 <meshBasicMaterial
-                  color="#FEEFB8"
+                  color="#FFD166"
                   transparent
                   opacity={0.045}
                   depthWrite={false}
@@ -184,7 +184,7 @@ export default function ChromeRail({
               {/* Weighted Chocopie & Chrome Showroom Foot */}
               <mesh position={[postX, floorY + 0.025, 0]}>
                 <cylinderGeometry args={[0.2, 0.24, 0.05, 28]} />
-                <meshStandardMaterial color="#432F2E" metalness={0.35} roughness={0.45} />
+                <meshStandardMaterial color="#1B0633" metalness={0.35} roughness={0.45} />
               </mesh>
               <mesh position={[postX, floorY + 0.055, 0]}>
                 <cylinderGeometry args={[0.055, 0.07, 0.03, 20]} />
@@ -198,7 +198,7 @@ export default function ChromeRail({
         <mesh position={[0, floorY - 0.03, -0.3]} receiveShadow>
           <boxGeometry args={[halfSpan * 2.55, 0.06, 4.4]} />
           <meshStandardMaterial
-            color={isDarkTheme ? "#362524" : "#B5CDE0"}
+            color={isDarkTheme ? "#140426" : "#B0EEFF"}
             roughness={0.62}
             metalness={0.08}
           />
@@ -207,17 +207,17 @@ export default function ChromeRail({
         {/* Crisp Front & Back Showroom Architectural Trim Strips */}
         <mesh position={[0, floorY + 0.004, 1.86]}>
           <boxGeometry args={[halfSpan * 2.5, 0.012, 0.022]} />
-          <meshStandardMaterial color="#432F2E" roughness={0.45} metalness={0.2} />
+          <meshStandardMaterial color="#1B0633" roughness={0.45} metalness={0.2} />
         </mesh>
         <mesh position={[0, floorY + 0.004, -1.3]}>
           <boxGeometry args={[halfSpan * 2.5, 0.008, 0.015]} />
-          <meshStandardMaterial color={isDarkTheme ? "#FEEFB8" : "#432F2E"} opacity={0.4} transparent />
+          <meshStandardMaterial color="#FF2E93" opacity={0.55} transparent />
         </mesh>
 
         {/* Active Garment Floor Spotlight Ring */}
         <mesh ref={floorHaloRef} position={[0, floorY + 0.006, 0.08]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.38, 0.52, 32]} />
-          <meshBasicMaterial color="#FEEFB8" transparent opacity={0.35} depthWrite={false} />
+          <meshBasicMaterial color="#00E5FF" transparent opacity={0.45} depthWrite={false} />
         </mesh>
       </group>
 
@@ -228,7 +228,7 @@ export default function ChromeRail({
         scale={13}
         blur={2.4}
         far={3.2}
-        color="#432F2E"
+        color="#1B0633"
         frames={1}
       />
     </>

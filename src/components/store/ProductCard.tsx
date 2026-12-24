@@ -77,7 +77,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
           : "perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)",
         transition: tilt.hovering ? "transform 0.1s ease-out" : "transform 0.4s ease-out",
       }}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#432F2E]/15 bg-[#FEEFB8]/80 text-[#432F2E] shadow-sm hover:shadow-xl"
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-[#1B0633]/15 bg-[#FFE8A3]/90 text-[#1B0633] shadow-sm transition-colors hover:border-[#FF2E93]/45 hover:shadow-xl"
     >
       {/* Subtle 3D Specular Light Sweep */}
       <div
@@ -85,11 +85,11 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
         className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
         style={{
           opacity: tilt.hovering ? 0.35 : 0,
-          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(254, 239, 184, 0.7), transparent 55%)`,
+          background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(0, 229, 255, 0.35), transparent 55%)`,
         }}
       />
 
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#C4DAE8]/45">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#D2F7FF]/45">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           <img
             src={product.images[0]?.local || product.cutoutImage}
@@ -114,12 +114,12 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
         {/* Badges */}
         <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
           {discountPct > 0 && (
-            <span className="rounded-full bg-[#432F2E] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#FEEFB8]">
+            <span className="rounded-full bg-[#FF2E93] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
               {discountPct}% Off
             </span>
           )}
           {!product.inStock && (
-            <span className="rounded-full border border-[#432F2E] bg-[#FEEFB8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#432F2E]">
+            <span className="rounded-full border border-[#1B0633] bg-[#FF6B57] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1B0633]">
               Sold Out
             </span>
           )}
@@ -131,10 +131,10 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
             type="button"
             onClick={() => toggleWishlist(product.id)}
             aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
-            className={`flex h-8 w-8 items-center justify-center rounded-full border border-[#432F2E]/25 backdrop-blur-sm transition-colors ${
+            className={`flex h-8 w-8 items-center justify-center rounded-full border border-[#1B0633]/25 backdrop-blur-sm transition-colors ${
               isWishlisted
-                ? "bg-[#432F2E] text-[#FEEFB8]"
-                : "bg-[#FEEFB8]/90 text-[#432F2E] hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+                ? "bg-[#FF2E93] text-white"
+                : "bg-[#FFD166]/90 text-[#1B0633] hover:bg-[#FF2E93] hover:text-white"
             }`}
           >
             <Heart className={`h-3.5 w-3.5 ${isWishlisted ? "fill-current" : ""}`} />
@@ -149,7 +149,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
               }}
               aria-label={`Inspect ${product.name} in 3D`}
               title="Inspect in 3D"
-              className="flex h-8 items-center gap-1 rounded-full border border-[#432F2E]/25 bg-[#FEEFB8]/95 px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-[#432F2E] backdrop-blur-sm transition-colors hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+              className="flex h-8 items-center gap-1 rounded-full border border-[#1B0633]/25 bg-[#FFD166]/95 px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1B0633] backdrop-blur-sm transition-colors hover:bg-[#1B0633] hover:text-[#FFD166]"
             >
               <Box className="h-3 w-3" />
               3D
@@ -160,7 +160,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
 
       <div className="relative z-10 flex flex-1 flex-col justify-between p-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#432F2E]/65">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-[#1B0633]/65">
             {product.collections[0] || "Series Essentials"}
           </p>
           <Link href={`/products/${product.slug}`}>
@@ -181,7 +181,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
         </div>
 
         {/* Quick Size Picker + Add */}
-        <div className="mt-3 border-t border-[#432F2E]/10 pt-2">
+        <div className="mt-3 border-t border-[#1B0633]/10 pt-2">
           <div className="flex flex-wrap gap-1">
             {product.sizes.map((sz) => {
               const soldOut = product.soldOutSizes?.includes(sz);
@@ -197,10 +197,10 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
                   }}
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold transition-colors ${
                     soldOut
-                      ? "cursor-not-allowed border border-[#432F2E]/20 line-through opacity-40"
+                      ? "cursor-not-allowed border border-[#1B0633]/20 line-through opacity-40"
                       : active
-                      ? "bg-[#432F2E] text-[#FEEFB8]"
-                      : "border border-[#432F2E]/25 bg-[#C4DAE8]/50 text-[#432F2E] hover:bg-[#432F2E]/15"
+                      ? "bg-[#1B0633] text-[#FFD166]"
+                      : "border border-[#1B0633]/25 bg-[#D2F7FF]/50 text-[#1B0633] hover:bg-[#1B0633]/15"
                   }`}
                 >
                   {sz}
@@ -213,7 +213,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
             type="button"
             disabled={!product.inStock}
             onClick={handleQuickAdd}
-            className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#432F2E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443] disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1B0633] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ShoppingBag className="h-3.5 w-3.5" />
             {!product.inStock

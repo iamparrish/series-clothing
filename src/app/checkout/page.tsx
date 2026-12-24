@@ -184,7 +184,7 @@ export default function CheckoutPage() {
           description: `Order ${orderNumber}`,
           order_id: data.razorpayOrderId,
           prefill: { name, email, contact: phone },
-          theme: { color: "#432F2E" },
+          theme: { color: "#1B0633" },
           modal: {
             ondismiss: async () => {
               await verifyCheckoutSession({ orderNumber, testOutcome: "cancelled" });
@@ -278,10 +278,10 @@ export default function CheckoutPage() {
 
   if (confirmedOrder) {
     return (
-      <div className="min-h-screen bg-[#C4DAE8] text-[#432F2E]">
+      <div className="min-h-screen bg-[#D2F7FF] text-[#1B0633]">
         <Navbar />
         <main className="mx-auto max-w-2xl px-4 py-14">
-          <div className="rounded-3xl border border-[#432F2E]/25 bg-[#FEEFB8] p-8 shadow-xl">
+          <div className="rounded-3xl border border-[#1B0633]/25 bg-[#FFD166] p-8 shadow-xl">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
               <CheckCircle2 className="h-5 w-5" />
               <span>
@@ -298,14 +298,14 @@ export default function CheckoutPage() {
               {confirmedOrder.wcOrderId ? ` (WooCommerce #${confirmedOrder.wcOrderId})` : ""}
             </p>
             {confirmedOrder.mode === "test-mode" && (
-              <div className="mt-4 rounded-2xl border border-[#432F2E]/30 bg-[#C4DAE8]/70 p-3.5 text-xs">
+              <div className="mt-4 rounded-2xl border border-[#1B0633]/30 bg-[#D2F7FF]/70 p-3.5 text-xs">
                 <strong>Test Mode Notice:</strong> Razorpay and/or WooCommerce API keys are not set
                 in <code>.env.local</code> yet, so no live card charge occurred. Add your keys in{" "}
                 <code>.env.local</code> when ready to process real orders.
               </div>
             )}
 
-            <div className="mt-6 space-y-2 border-t border-[#432F2E]/15 pt-4 text-sm">
+            <div className="mt-6 space-y-2 border-t border-[#1B0633]/15 pt-4 text-sm">
               {confirmedOrder.items.map((item) => (
                 <div key={`${item.productId}-${item.size}`} className="flex justify-between">
                   <span>
@@ -316,7 +316,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
               ))}
-              <div className="flex justify-between border-t border-[#432F2E]/15 pt-2 text-base font-extrabold">
+              <div className="flex justify-between border-t border-[#1B0633]/15 pt-2 text-base font-extrabold">
                 <span>Total ({confirmedOrder.paymentMethod.toUpperCase()})</span>
                 <span>₹{confirmedOrder.total.toLocaleString("en-IN")}</span>
               </div>
@@ -325,13 +325,13 @@ export default function CheckoutPage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/"
-                className="rounded-full bg-[#432F2E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FEEFB8]"
+                className="rounded-full bg-[#1B0633] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFD166]"
               >
                 Return to 3D Studio
               </Link>
               <Link
                 href="/shop"
-                className="rounded-full border border-[#432F2E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#432F2E]"
+                className="rounded-full border border-[#1B0633] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#1B0633]"
               >
                 Continue Shopping
               </Link>
@@ -344,7 +344,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#C4DAE8] text-[#432F2E]">
+    <div className="min-h-screen bg-[#D2F7FF] text-[#1B0633]">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-10">
@@ -355,14 +355,14 @@ export default function CheckoutPage() {
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Shop
         </Link>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#432F2E]/15 pb-5">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-[#1B0633]/15 pb-5">
           <div>
             <h1 className="font-heading text-3xl font-black sm:text-4xl">Checkout</h1>
             <p className="text-xs font-semibold opacity-75">
               Guest checkout enabled · Server-verified totals
             </p>
           </div>
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#432F2E]/25 bg-[#FEEFB8] px-3.5 py-1.5 text-xs font-bold">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#1B0633]/25 bg-[#FFD166] px-3.5 py-1.5 text-xs font-bold">
             <AlertTriangle className="h-3.5 w-3.5" />
             {process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
               ? "Razorpay Connected"
@@ -373,7 +373,7 @@ export default function CheckoutPage() {
         {generalError && (
           <div
             role="alert"
-            className="mt-5 flex items-center gap-2 rounded-2xl border border-[#432F2E] bg-[#FEEFB8] p-4 text-sm font-bold"
+            className="mt-5 flex items-center gap-2 rounded-2xl border border-[#1B0633] bg-[#FFD166] p-4 text-sm font-bold"
           >
             <XCircle className="h-5 w-5 shrink-0" />
             <span>{generalError}</span>
@@ -383,7 +383,7 @@ export default function CheckoutPage() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Form */}
           <form onSubmit={handleSubmitOrder} className="space-y-6 lg:col-span-7">
-            <div className="rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] p-6">
+            <div className="rounded-3xl border border-[#1B0633]/20 bg-[#FFD166] p-6">
               <h2 className="font-heading text-xl font-black">1. Contact & Delivery Details</h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -394,7 +394,7 @@ export default function CheckoutPage() {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.name && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.name}</p>
@@ -409,7 +409,7 @@ export default function CheckoutPage() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.email && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.email}</p>
@@ -425,7 +425,7 @@ export default function CheckoutPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile"
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.phone && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.phone}</p>
@@ -441,7 +441,7 @@ export default function CheckoutPage() {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="House / Flat, Street, Landmark"
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.address && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.address}</p>
@@ -454,7 +454,7 @@ export default function CheckoutPage() {
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.city && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.city}</p>
@@ -467,7 +467,7 @@ export default function CheckoutPage() {
                     type="text"
                     value={stateName}
                     onChange={(e) => setStateName(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.state && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.state}</p>
@@ -484,7 +484,7 @@ export default function CheckoutPage() {
                     maxLength={6}
                     value={pincode}
                     onChange={(e) => setPincode(e.target.value.replace(/\D/g, ""))}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                   />
                   {fieldErrors.pincode && (
                     <p className="mt-1 text-xs font-bold">{fieldErrors.pincode}</p>
@@ -494,10 +494,10 @@ export default function CheckoutPage() {
             </div>
 
             {/* Payment Choice */}
-            <div className="rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] p-6">
+            <div className="rounded-3xl border border-[#1B0633]/20 bg-[#FFD166] p-6">
               <h2 className="font-heading text-xl font-black">2. Payment Method</h2>
               <div className="mt-4 space-y-2.5">
-                <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#432F2E]/25 bg-[#C4DAE8]/50 p-4">
+                <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#1B0633]/25 bg-[#D2F7FF]/50 p-4">
                   <div className="flex items-center gap-3">
                     <input
                       type="radio"
@@ -520,7 +520,7 @@ export default function CheckoutPage() {
                 </label>
 
                 {codEnabled && (
-                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#432F2E]/25 bg-[#C4DAE8]/50 p-4">
+                  <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[#1B0633]/25 bg-[#D2F7FF]/50 p-4">
                     <div className="flex items-center gap-3">
                       <input
                         type="radio"
@@ -541,7 +541,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={submitting || items.length === 0}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#432F2E] px-6 py-4 text-xs font-extrabold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443] disabled:opacity-50"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1B0633] px-6 py-4 text-xs font-extrabold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF] disabled:opacity-50"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {submitting
@@ -553,7 +553,7 @@ export default function CheckoutPage() {
 
           {/* Order Summary */}
           <aside className="lg:col-span-5">
-            <div className="sticky top-24 rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] p-6">
+            <div className="sticky top-24 rounded-3xl border border-[#1B0633]/20 bg-[#FFD166] p-6">
               <h2 className="font-heading text-xl font-black">Order Summary</h2>
               {items.length === 0 ? (
                 <p className="mt-4 text-sm opacity-80">Your bag is empty.</p>
@@ -562,7 +562,7 @@ export default function CheckoutPage() {
                   {items.map((item) => (
                     <div
                       key={`${item.productId}-${item.size}`}
-                      className="flex items-center gap-3 border-b border-[#432F2E]/10 pb-3"
+                      className="flex items-center gap-3 border-b border-[#1B0633]/10 pb-3"
                     >
                       <img
                         src={assetUrl(item.image)}
@@ -591,19 +591,19 @@ export default function CheckoutPage() {
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="WELCOME10"
-                    className="h-9 w-full rounded-full border border-[#432F2E]/25 bg-[#C4DAE8]/45 pl-8 pr-3 text-xs font-bold"
+                    className="h-9 w-full rounded-full border border-[#1B0633]/25 bg-[#D2F7FF]/45 pl-8 pr-3 text-xs font-bold"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="h-9 rounded-full bg-[#432F2E] px-4 text-xs font-bold text-[#FEEFB8]"
+                  className="h-9 rounded-full bg-[#1B0633] px-4 text-xs font-bold text-[#FFD166]"
                 >
                   Apply
                 </button>
               </form>
               {promoStatus && <p className="mt-1.5 text-xs font-semibold">{promoStatus}</p>}
 
-              <div className="mt-5 space-y-2 border-t border-[#432F2E]/15 pt-4 text-sm">
+              <div className="mt-5 space-y-2 border-t border-[#1B0633]/15 pt-4 text-sm">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>₹{subtotal.toLocaleString("en-IN")}</span>
@@ -618,7 +618,7 @@ export default function CheckoutPage() {
                   <span>Shipping</span>
                   <span>{shippingFee === 0 ? "Free" : `₹${shippingFee}`}</span>
                 </div>
-                <div className="flex justify-between border-t border-[#432F2E]/15 pt-2 text-lg font-black">
+                <div className="flex justify-between border-t border-[#1B0633]/15 pt-2 text-lg font-black">
                   <span>Total</span>
                   <span>₹{total.toLocaleString("en-IN")}</span>
                 </div>
@@ -633,9 +633,9 @@ export default function CheckoutPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#432F2E]/60 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B0633]/60 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-md rounded-3xl border border-[#432F2E]/25 bg-[#FEEFB8] p-6 text-[#432F2E] shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl border border-[#1B0633]/25 bg-[#FFD166] p-6 text-[#1B0633] shadow-2xl">
             <p className="text-[11px] font-bold uppercase tracking-widest opacity-70">
               Test Mode Payment Gateway
             </p>
@@ -651,21 +651,21 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => resolveTestPayment("success")}
-                className="w-full rounded-full bg-[#432F2E] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#FEEFB8]"
+                className="w-full rounded-full bg-[#1B0633] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#FFD166]"
               >
                 Simulate Test Payment Success
               </button>
               <button
                 type="button"
                 onClick={() => resolveTestPayment("failed")}
-                className="w-full rounded-full border border-[#432F2E] px-5 py-3 text-xs font-extrabold uppercase tracking-wider"
+                className="w-full rounded-full border border-[#1B0633] px-5 py-3 text-xs font-extrabold uppercase tracking-wider"
               >
                 Simulate Failed Payment (Restore Cart)
               </button>
               <button
                 type="button"
                 onClick={() => resolveTestPayment("cancelled")}
-                className="w-full rounded-full border border-[#432F2E]/35 px-5 py-2.5 text-xs font-bold uppercase tracking-wider opacity-80"
+                className="w-full rounded-full border border-[#1B0633]/35 px-5 py-2.5 text-xs font-bold uppercase tracking-wider opacity-80"
               >
                 Close Window (Cancelled)
               </button>

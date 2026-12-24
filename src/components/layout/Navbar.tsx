@@ -52,7 +52,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
   const totalCount = mounted ? items.reduce((sum, i) => sum + i.quantity, 0) : 0;
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#432F2E]/15 bg-[#C4DAE8]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#1B0633]/15 bg-[#D2F7FF]/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
         {/* Brand Logo */}
         <Link
@@ -62,7 +62,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
         >
           <span
             aria-hidden="true"
-            className="inline-block h-7 w-24 bg-[#432F2E] sm:h-8 sm:w-28"
+            className="inline-block h-7 w-24 bg-[#1B0633] sm:h-8 sm:w-28"
             style={{
               WebkitMaskImage: `url(${BRAND_CONFIG.logoPath})`,
               maskImage: `url(${BRAND_CONFIG.logoPath})`,
@@ -83,8 +83,8 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             href="/"
             className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
               pathname === "/"
-                ? "bg-[#432F2E] text-[#FEEFB8]"
-                : "text-[#432F2E] hover:bg-[#432F2E]/10"
+                ? "bg-[#1B0633] text-[#FFD166]"
+                : "text-[#1B0633] hover:bg-[#1B0633]/10"
             }`}
           >
             Home
@@ -94,8 +94,8 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             href="/shop"
             className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
               pathname === "/shop"
-                ? "bg-[#432F2E] text-[#FEEFB8]"
-                : "text-[#432F2E] hover:bg-[#432F2E]/10"
+                ? "bg-[#1B0633] text-[#FFD166]"
+                : "text-[#1B0633] hover:bg-[#1B0633]/10"
             }`}
           >
             Shop All
@@ -111,7 +111,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
               type="button"
               onClick={() => setCollectionsOpen((o) => !o)}
               aria-expanded={collectionsOpen}
-              className="flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#432F2E] transition-colors hover:bg-[#432F2E]/10"
+              className="flex items-center gap-1 rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1B0633] transition-colors hover:bg-[#1B0633]/10"
             >
               Collections
               <ChevronDown className="h-3.5 w-3.5" />
@@ -119,7 +119,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
 
             {collectionsOpen && (
               <div className="absolute left-0 top-full pt-2">
-                <div className="w-60 rounded-2xl border border-[#432F2E]/20 bg-[#FEEFB8] p-2 shadow-xl">
+                <div className="w-60 rounded-2xl border border-[#1B0633]/20 bg-[#FFD166] p-2 shadow-xl">
                   {COLLECTION_LINKS.map((col) =>
                     pathname === "/" && onSelectCollection && !col.comingSoon ? (
                       <button
@@ -129,7 +129,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
                           onSelectCollection(col.slug);
                           setCollectionsOpen(false);
                         }}
-                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#432F2E] transition-colors hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#1B0633] transition-colors hover:bg-[#1B0633] hover:text-[#FFD166]"
                       >
                         <span>{col.label}</span>
                         {col.count && <span className="opacity-70">{col.count}</span>}
@@ -139,11 +139,11 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
                         key={col.slug}
                         href={`/collections/${col.slug}`}
                         onClick={() => setCollectionsOpen(false)}
-                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#432F2E] transition-colors hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+                        className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold text-[#1B0633] transition-colors hover:bg-[#1B0633] hover:text-[#FFD166]"
                       >
                         <span>{col.label}</span>
                         {col.comingSoon ? (
-                          <span className="rounded-full border border-[#432F2E]/30 px-2 py-0.5 text-[10px]">
+                          <span className="rounded-full border border-[#1B0633]/30 px-2 py-0.5 text-[10px]">
                             Soon
                           </span>
                         ) : (
@@ -161,14 +161,14 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             <button
               type="button"
               onClick={() => onSelectCollection("women")}
-              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#432F2E] transition-colors hover:bg-[#432F2E]/10"
+              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1B0633] transition-colors hover:bg-[#1B0633]/10"
             >
               Women
             </button>
           ) : (
             <Link
               href="/collections/women"
-              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#432F2E] transition-colors hover:bg-[#432F2E]/10"
+              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1B0633] transition-colors hover:bg-[#1B0633]/10"
             >
               Women
             </Link>
@@ -178,14 +178,14 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             <button
               type="button"
               onClick={() => onJumpToSection("new-arrivals")}
-              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#432F2E] transition-colors hover:bg-[#432F2E]/10"
+              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1B0633] transition-colors hover:bg-[#1B0633]/10"
             >
               New Arrivals
             </button>
           ) : (
             <Link
               href="/#new-arrivals"
-              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#432F2E] transition-colors hover:bg-[#432F2E]/10"
+              className="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1B0633] transition-colors hover:bg-[#1B0633]/10"
             >
               New Arrivals
             </Link>
@@ -198,7 +198,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             type="button"
             onClick={openSearch}
             aria-label="Search garments"
-            className="flex h-9 items-center gap-1.5 rounded-full border border-[#432F2E]/25 bg-[#FEEFB8]/70 px-3 text-xs font-semibold text-[#432F2E] transition-colors hover:bg-[#FEEFB8]"
+            className="flex h-9 items-center gap-1.5 rounded-full border border-[#1B0633]/25 bg-[#FFD166]/70 px-3 text-xs font-semibold text-[#1B0633] transition-colors hover:bg-[#FFD166]"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Search</span>
@@ -207,7 +207,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
           <Link
             href="/account"
             aria-label="Account and login"
-            className="hidden h-9 items-center gap-1.5 rounded-full border border-[#432F2E]/25 px-3 text-xs font-semibold text-[#432F2E] transition-colors hover:bg-[#432F2E]/10 sm:flex"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-[#1B0633]/25 px-3 text-xs font-semibold text-[#1B0633] transition-colors hover:bg-[#1B0633]/10 sm:flex"
           >
             <User className="h-3.5 w-3.5" />
             <span>Login</span>
@@ -218,13 +218,13 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             id="navbar-cart-btn"
             onClick={openCart}
             aria-label={`Open shopping cart with ${totalCount} items`}
-            className={`flex h-9 items-center gap-2 rounded-full bg-[#432F2E] px-4 text-xs font-semibold text-[#FEEFB8] transition-transform hover:bg-[#5C4443] ${
-              pulseActive ? "scale-110 ring-2 ring-[#FEEFB8]" : ""
+            className={`flex h-9 items-center gap-2 rounded-full bg-[#1B0633] px-4 text-xs font-semibold text-[#FFD166] transition-transform hover:bg-[#7B2CBF] ${
+              pulseActive ? "scale-110 ring-2 ring-[#FFD166]" : ""
             }`}
           >
             <ShoppingBag className="h-3.5 w-3.5" />
             <span>Cart</span>
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FEEFB8] px-1.5 text-[11px] font-bold text-[#432F2E]">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FFD166] px-1.5 text-[11px] font-bold text-[#1B0633]">
               {totalCount}
             </span>
           </button>
@@ -235,7 +235,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#432F2E]/25 text-[#432F2E] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1B0633]/25 text-[#1B0633] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -244,31 +244,31 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#432F2E]/15 bg-[#C4DAE8] px-4 pb-5 pt-3 lg:hidden">
+        <div className="border-t border-[#1B0633]/15 bg-[#D2F7FF] px-4 pb-5 pt-3 lg:hidden">
           <div className="flex flex-col gap-1.5">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-[#432F2E] hover:bg-[#432F2E]/10"
+              className="rounded-xl px-3 py-2 text-sm font-semibold text-[#1B0633] hover:bg-[#1B0633]/10"
             >
               Home (3D Rack)
             </Link>
             <Link
               href="/shop"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-[#432F2E] hover:bg-[#432F2E]/10"
+              className="rounded-xl px-3 py-2 text-sm font-semibold text-[#1B0633] hover:bg-[#1B0633]/10"
             >
               Shop All ({CATALOG_PRODUCTS.length} Pieces)
             </Link>
             <Link
               href="/#new-arrivals"
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl px-3 py-2 text-sm font-semibold text-[#432F2E] hover:bg-[#432F2E]/10"
+              className="rounded-xl px-3 py-2 text-sm font-semibold text-[#1B0633] hover:bg-[#1B0633]/10"
             >
               New Arrivals
             </Link>
-            <div className="mt-1 border-t border-[#432F2E]/15 pt-2">
-              <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#432F2E]/70">
+            <div className="mt-1 border-t border-[#1B0633]/15 pt-2">
+              <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#1B0633]/70">
                 Collections
               </p>
               <div className="grid grid-cols-2 gap-1.5">
@@ -277,7 +277,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
                     key={col.slug}
                     href={`/collections/${col.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-xl border border-[#432F2E]/15 bg-[#FEEFB8]/70 px-3 py-2 text-xs font-semibold text-[#432F2E]"
+                    className="rounded-xl border border-[#1B0633]/15 bg-[#FFD166]/70 px-3 py-2 text-xs font-semibold text-[#1B0633]"
                   >
                     {col.label}
                     {col.comingSoon ? " (Soon)" : ""}
@@ -288,7 +288,7 @@ export default function Navbar({ onSelectCollection, onJumpToSection }: NavbarPr
             <Link
               href="/account"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center gap-2 rounded-xl border border-[#432F2E]/20 px-3 py-2 text-sm font-semibold text-[#432F2E]"
+              className="mt-2 flex items-center gap-2 rounded-xl border border-[#1B0633]/20 px-3 py-2 text-sm font-semibold text-[#1B0633]"
             >
               <User className="h-4 w-4" />
               Login / Orders

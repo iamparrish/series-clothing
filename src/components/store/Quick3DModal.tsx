@@ -54,21 +54,21 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
     product.collectionSlugs.includes("meme-series") ||
     product.collectionSlugs.includes("hoodies");
   const isButter = product.collectionSlugs.includes("quotes-series") && !isDark;
-  const studioBg = isDark ? "#432F2E" : isButter ? "#FEEFB8" : "#C4DAE8";
+  const studioBg = isDark ? "#1B0633" : isButter ? "#FFD166" : "#D2F7FF";
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={`3D Inspection for ${product.name}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#432F2E]/70 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1B0633]/70 p-3 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
       <div
         data-surface={isDark ? "dark" : "light"}
         style={{ backgroundColor: studioBg }}
         className={`relative grid h-[88vh] w-full max-w-6xl grid-cols-1 overflow-hidden rounded-3xl border border-current/25 shadow-2xl lg:grid-cols-12 ${
-          isDark ? "text-[#FEEFB8]" : "text-[#432F2E]"
+          isDark ? "text-[#FFD166]" : "text-[#1B0633]"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -76,7 +76,7 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
           type="button"
           onClick={onClose}
           aria-label="Close 3D quick view"
-          className="absolute right-4 top-4 z-40 rounded-full border border-current/25 bg-[#FEEFB8] p-2 text-[#432F2E] shadow-md hover:bg-[#432F2E] hover:text-[#FEEFB8] lg:hidden"
+          className="absolute right-4 top-4 z-40 rounded-full border border-current/25 bg-[#FFD166] p-2 text-[#1B0633] shadow-md hover:bg-[#1B0633] hover:text-[#FFD166] lg:hidden"
         >
           <X className="h-4 w-4" />
         </button>
@@ -144,13 +144,13 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
             />
           </Canvas>
 
-          <div className="pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-current/25 bg-[#FEEFB8]/95 px-3.5 py-1.5 text-xs font-semibold text-[#432F2E] shadow-md">
+          <div className="pointer-events-auto absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-current/25 bg-[#FFD166]/95 px-3.5 py-1.5 text-xs font-semibold text-[#1B0633] shadow-md">
             <RotateCw className={`h-3.5 w-3.5 ${autoSpin ? "animate-spin" : ""}`} style={{ animationDuration: "5s" }} />
             <span className="hidden sm:inline">Drag to inspect ·</span>
             <button
               type="button"
               onClick={() => setAutoSpin((s) => !s)}
-              className="rounded-full bg-[#432F2E] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FEEFB8]"
+              className="rounded-full bg-[#1B0633] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFD166]"
             >
               {autoSpin ? "Pause 3D" : "Auto-Spin"}
             </button>
@@ -161,7 +161,7 @@ export default function Quick3DModal({ product, onClose }: Quick3DModalProps) {
                 setInspectTilt({ x: 0, y: 0 });
                 setInspectZoom(1);
               }}
-              className="rounded-full border border-[#432F2E]/30 px-2 py-0.5 text-[10px] font-bold uppercase"
+              className="rounded-full border border-[#1B0633]/30 px-2 py-0.5 text-[10px] font-bold uppercase"
             >
               Reset
             </button>

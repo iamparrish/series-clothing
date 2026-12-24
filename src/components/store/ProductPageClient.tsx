@@ -24,13 +24,13 @@ export default function ProductPageClient({ product }: { product: Product }) {
     product.collectionSlugs.includes("meme-series") ||
     product.collectionSlugs.includes("hoodies");
   const isButter = product.collectionSlugs.includes("quotes-series") && !isDark;
-  const studioBg = isDark ? "#432F2E" : isButter ? "#FEEFB8" : "#C4DAE8";
+  const studioBg = isDark ? "#1B0633" : isButter ? "#FFD166" : "#D2F7FF";
 
   return (
     <div
       data-surface={isDark ? "dark" : "light"}
       style={{ backgroundColor: studioBg }}
-      className={`min-h-screen ${isDark ? "text-[#FEEFB8]" : "text-[#432F2E]"}`}
+      className={`min-h-screen ${isDark ? "text-[#FFD166]" : "text-[#1B0633]"}`}
     >
       <Navbar />
 
@@ -106,7 +106,7 @@ export default function ProductPageClient({ product }: { product: Product }) {
               />
             </Canvas>
 
-            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-current/25 bg-[#FEEFB8]/90 px-4 py-1.5 text-xs font-semibold text-[#432F2E]">
+            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-current/25 bg-[#FFD166]/90 px-4 py-1.5 text-xs font-semibold text-[#1B0633]">
               <span className="inline-flex items-center gap-1.5">
                 <RotateCw className="h-3.5 w-3.5" /> Drag garment to tilt · View gallery on right
               </span>

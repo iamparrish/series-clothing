@@ -31,11 +31,11 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#C4DAE8] text-[#432F2E]">
+    <div className="min-h-screen bg-[#D2F7FF] text-[#1B0633]">
       <Navbar />
 
       <main className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-        <div className="rounded-3xl border border-[#432F2E]/20 bg-[#FEEFB8] p-6 shadow-xl sm:p-8">
+        <div className="rounded-3xl border border-[#1B0633]/20 bg-[#FFD166] p-6 shadow-xl sm:p-8">
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] opacity-70">
             SERIES Member & Order Portal
           </p>
@@ -59,8 +59,8 @@ export default function AccountPage() {
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
                     tab === t.id
-                      ? "bg-[#432F2E] text-[#FEEFB8]"
-                      : "border border-[#432F2E]/25 bg-[#C4DAE8]/60 text-[#432F2E]"
+                      ? "bg-[#1B0633] text-[#FFD166]"
+                      : "border border-[#1B0633]/25 bg-[#D2F7FF]/60 text-[#1B0633]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -79,7 +79,7 @@ export default function AccountPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                 />
               </div>
             )}
@@ -92,7 +92,7 @@ export default function AccountPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
               />
             </div>
 
@@ -104,7 +104,7 @@ export default function AccountPage() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-[#432F2E]/25 bg-[#C4DAE8]/45 px-3.5 text-sm font-medium"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#1B0633]/25 bg-[#D2F7FF]/45 px-3.5 text-sm font-medium"
                 />
               </div>
             )}
@@ -112,7 +112,7 @@ export default function AccountPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-full bg-[#432F2E] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443] disabled:opacity-50"
+              className="w-full rounded-full bg-[#1B0633] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF] disabled:opacity-50"
             >
               {loading
                 ? "Checking..."
@@ -127,18 +127,18 @@ export default function AccountPage() {
           </form>
 
           {statusMsg && (
-            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#432F2E]/25 bg-[#C4DAE8]/75 p-4 text-xs leading-relaxed font-semibold">
+            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#1B0633]/25 bg-[#D2F7FF]/75 p-4 text-xs leading-relaxed font-semibold">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <p>{statusMsg}</p>
             </div>
           )}
 
           {orders.length > 0 && (
-            <div className="mt-5 space-y-2 border-t border-[#432F2E]/15 pt-4">
+            <div className="mt-5 space-y-2 border-t border-[#1B0633]/15 pt-4">
               {orders.map((o) => (
                 <div
                   key={o.id}
-                  className="flex items-center justify-between rounded-xl border border-[#432F2E]/20 bg-[#C4DAE8]/50 px-3.5 py-2.5 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#1B0633]/20 bg-[#D2F7FF]/50 px-3.5 py-2.5 text-xs"
                 >
                   <span className="font-extrabold">Order #{o.id}</span>
                   <span className="uppercase">{o.status}</span>
@@ -148,7 +148,7 @@ export default function AccountPage() {
             </div>
           )}
 
-          <div className="mt-6 border-t border-[#432F2E]/15 pt-4 text-xs opacity-80">
+          <div className="mt-6 border-t border-[#1B0633]/15 pt-4 text-xs opacity-80">
             Guest checkout works without an account.{" "}
             <Link href="/shop" className="font-bold underline">
               Browse the store →

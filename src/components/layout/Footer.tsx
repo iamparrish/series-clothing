@@ -17,7 +17,7 @@ export default function Footer() {
   return (
     <footer
       data-surface="dark"
-      className="bg-chocopie border-t border-[#FEEFB8]/15 bg-[#432F2E] text-[#FEEFB8]"
+      className="bg-chocopie border-t border-[#FFD166]/15 bg-[#1B0633] text-[#FFD166]"
     >
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <span
               aria-hidden="true"
-              className="inline-block h-9 w-32 bg-[#FEEFB8]"
+              className="inline-block h-9 w-32 bg-[#FFD166]"
               style={{
                 WebkitMaskImage: `url(${BRAND_CONFIG.logoPath})`,
                 maskImage: `url(${BRAND_CONFIG.logoPath})`,
@@ -37,10 +37,10 @@ export default function Footer() {
                 maskPosition: "left center",
               }}
             />
-            <p className="font-heading mt-4 text-2xl font-extrabold tracking-tight text-[#FEEFB8]">
+            <p className="font-heading mt-4 text-2xl font-extrabold tracking-tight text-[#FFD166]">
               {BRAND_CONFIG.footerLine}
             </p>
-            <p className="mt-2 max-w-sm text-sm text-[#FEEFB8]/80">
+            <p className="mt-2 max-w-sm text-sm text-[#FFD166]/80">
               {BRAND_CONFIG.headline}. Indian streetwear built in small editorial drops with
               heavyweight silhouettes and expressive graphics.
             </p>
@@ -51,7 +51,7 @@ export default function Footer() {
                 href={whatsappHref}
                 target={whatsappNumber ? "_blank" : undefined}
                 rel={whatsappNumber ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center gap-2 rounded-full bg-[#FEEFB8] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#432F2E] transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FFD166] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#1B0633] transition-opacity hover:opacity-90"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 {whatsappNumber ? "WhatsApp Us" : "WhatsApp (Set Number)"}
@@ -61,7 +61,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SERIES on Instagram"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FEEFB8]/30 px-4 py-2 text-xs font-semibold text-[#FEEFB8] transition-colors hover:bg-[#FEEFB8]/10"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD166]/30 px-4 py-2 text-xs font-semibold text-[#FFD166] transition-colors hover:bg-[#FFD166]/10"
               >
                 <Instagram className="h-3.5 w-3.5" />
                 Instagram
@@ -71,7 +71,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SERIES on Facebook"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#FEEFB8]/30 px-4 py-2 text-xs font-semibold text-[#FEEFB8] transition-colors hover:bg-[#FEEFB8]/10"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD166]/30 px-4 py-2 text-xs font-semibold text-[#FFD166] transition-colors hover:bg-[#FFD166]/10"
               >
                 <Facebook className="h-3.5 w-3.5" />
                 Facebook
@@ -81,7 +81,7 @@ export default function Footer() {
 
           {/* Store Links */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#FEEFB8]/70">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[#FFD166]/70">
               Store
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -120,7 +120,7 @@ export default function Footer() {
 
           {/* Support & Legal */}
           <div className="md:col-span-4">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-[#FEEFB8]/70">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-[#FFD166]/70">
               Support & Legal
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
@@ -169,7 +169,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#FEEFB8]/15 pt-6 text-xs text-[#FEEFB8]/70 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#FFD166]/15 pt-6 text-xs text-[#FFD166]/70 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} SERIES Clothing. {BRAND_CONFIG.footerLine}</p>
           <p>Official storefront built for seriesclothing.com</p>
         </div>

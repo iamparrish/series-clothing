@@ -147,16 +147,16 @@ export default function ProductDetailPanel({
 
   // Strictly compliant palette tokens
   const surfaceClass = isDarkTheme
-    ? "bg-[#432F2E] text-[#FEEFB8] border-[#FEEFB8]/20"
-    : "bg-[#FEEFB8] text-[#432F2E] border-[#432F2E]/20";
-  const mutedText = isDarkTheme ? "text-[#FEEFB8]/75" : "text-[#432F2E]/75";
-  const pillBorder = isDarkTheme ? "border-[#FEEFB8]/30" : "border-[#432F2E]/25";
+    ? "bg-[#1B0633] text-[#FFD166] border-[#FFD166]/20"
+    : "bg-[#FFD166] text-[#1B0633] border-[#1B0633]/20";
+  const mutedText = isDarkTheme ? "text-[#FFD166]/75" : "text-[#1B0633]/75";
+  const pillBorder = isDarkTheme ? "border-[#FFD166]/30" : "border-[#1B0633]/25";
   const primaryBtn = isDarkTheme
-    ? "bg-[#FEEFB8] text-[#432F2E] hover:bg-[#F3DF99]"
-    : "bg-[#432F2E] text-[#FEEFB8] hover:bg-[#5C4443]";
+    ? "bg-[#FFD166] text-[#1B0633] hover:bg-[#FF6B57]"
+    : "bg-[#1B0633] text-[#FFD166] hover:bg-[#7B2CBF]";
   const secondaryBtn = isDarkTheme
-    ? "border border-[#FEEFB8] text-[#FEEFB8] hover:bg-[#FEEFB8]/10"
-    : "border border-[#432F2E] text-[#432F2E] hover:bg-[#432F2E]/10";
+    ? "border border-[#FFD166] text-[#FFD166] hover:bg-[#FFD166]/10"
+    : "border border-[#1B0633] text-[#1B0633] hover:bg-[#1B0633]/10";
 
   return (
     <div
@@ -283,8 +283,8 @@ export default function ProductDetailPanel({
                 className={`relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
                   activePhotoIdx === i
                     ? isDarkTheme
-                      ? "border-[#FEEFB8]"
-                      : "border-[#432F2E]"
+                      ? "border-[#FFD166]"
+                      : "border-[#1B0633]"
                     : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >

@@ -71,16 +71,16 @@ export default async function CollectionPage({
 
   if (meta?.comingSoon) {
     return (
-      <div className="min-h-screen bg-[#C4DAE8] text-[#432F2E]">
+      <div className="min-h-screen bg-[#D2F7FF] text-[#1B0633]">
         <Navbar />
         <main className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center">
-          <div className="w-full rounded-3xl border border-[#432F2E]/25 bg-[#FEEFB8] p-10 shadow-xl">
+          <div className="w-full rounded-3xl border border-[#1B0633]/25 bg-[#FFD166] p-10 shadow-xl">
             <Sparkles className="mx-auto h-9 w-9" />
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.25em] opacity-70">
               Coming Soon
             </p>
             <h1 className="font-heading mt-1 text-4xl font-black">{meta.title}</h1>
-            <p className="mt-3 text-sm text-[#432F2E]/85">
+            <p className="mt-3 text-sm text-[#1B0633]/85">
               {slug === "winter-drops"
                 ? "Winter Drops has no dedicated collection tag on the live store yet. Check out our 8 live Hoodies or browse the full 3D rack."
                 : "Go-Fit Series currently has 0 products on seriesclothing.com. Join our community on the home page for early drop alerts."}
@@ -89,14 +89,14 @@ export default async function CollectionPage({
               {slug === "winter-drops" && (
                 <Link
                   href="/collections/hoodies"
-                  className="rounded-full bg-[#432F2E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FEEFB8]"
+                  className="rounded-full bg-[#1B0633] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#FFD166]"
                 >
                   Shop 8 Hoodies
                 </Link>
               )}
               <Link
                 href="/shop"
-                className="rounded-full border border-[#432F2E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#432F2E]"
+                className="rounded-full border border-[#1B0633] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#1B0633]"
               >
                 Shop All Products
               </Link>

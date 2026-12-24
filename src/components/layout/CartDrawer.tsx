@@ -62,18 +62,18 @@ export default function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#432F2E]/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#1B0633]/50 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping Cart"
       onClick={closeCart}
     >
       <div
-        className="flex h-full w-full max-w-md flex-col border-l border-[#432F2E]/20 bg-[#C4DAE8] text-[#432F2E] shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-[#1B0633]/20 bg-[#D2F7FF] text-[#1B0633] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#432F2E]/15 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#1B0633]/15 px-5 py-4">
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-4 w-4" />
             <h2 className="font-heading text-lg font-extrabold tracking-wide">
@@ -84,7 +84,7 @@ export default function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label="Close bag"
-            className="rounded-full border border-[#432F2E]/25 p-1.5 transition-colors hover:bg-[#432F2E] hover:text-[#FEEFB8]"
+            className="rounded-full border border-[#1B0633]/25 p-1.5 transition-colors hover:bg-[#1B0633] hover:text-[#FFD166]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -93,25 +93,25 @@ export default function CartDrawer() {
         {/* Body */}
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#432F2E]/20 bg-[#FEEFB8]">
-              <ShoppingBag className="h-7 w-7 text-[#432F2E]" />
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[#1B0633]/20 bg-[#FFD166]">
+              <ShoppingBag className="h-7 w-7 text-[#1B0633]" />
             </div>
             <h3 className="font-heading text-xl font-extrabold">Your Bag Is Empty</h3>
-            <p className="mt-2 max-w-xs text-sm text-[#432F2E]/80">
+            <p className="mt-2 max-w-xs text-sm text-[#1B0633]/80">
               Explore the 3D clothing rack or jump into Shop All to pick your size and add a piece.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button
                 type="button"
                 onClick={closeCart}
-                className="rounded-full bg-[#432F2E] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FEEFB8]"
+                className="rounded-full bg-[#1B0633] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FFD166]"
               >
                 Explore 3D Rack
               </button>
               <Link
                 href="/shop"
                 onClick={closeCart}
-                className="rounded-full border border-[#432F2E] bg-[#FEEFB8] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#432F2E]"
+                className="rounded-full border border-[#1B0633] bg-[#FFD166] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#1B0633]"
               >
                 Shop All
               </Link>
@@ -123,12 +123,12 @@ export default function CartDrawer() {
               {items.map((item) => (
                 <div
                   key={`${item.productId}-${item.size}-${item.colour || ""}`}
-                  className="flex gap-3.5 rounded-2xl border border-[#432F2E]/15 bg-[#FEEFB8]/75 p-3"
+                  className="flex gap-3.5 rounded-2xl border border-[#1B0633]/15 bg-[#FFD166]/75 p-3"
                 >
                   <Link
                     href={`/products/${item.slug}`}
                     onClick={closeCart}
-                    className="h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#432F2E]/15 bg-[#C4DAE8]/60"
+                    className="h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#1B0633]/15 bg-[#D2F7FF]/60"
                   >
                     <img
                       src={assetUrl(item.image)}
@@ -147,7 +147,7 @@ export default function CartDrawer() {
                         >
                           {item.name}
                         </Link>
-                        <p className="mt-0.5 text-xs text-[#432F2E]/75">
+                        <p className="mt-0.5 text-xs text-[#1B0633]/75">
                           Size: <span className="font-semibold">{item.size}</span>
                           {item.colour ? ` · ${item.colour}` : ""}
                         </p>
@@ -156,21 +156,21 @@ export default function CartDrawer() {
                         type="button"
                         onClick={() => removeItem(item.productId, item.size, item.colour)}
                         aria-label={`Remove ${item.name}`}
-                        className="rounded-full p-1 text-[#432F2E]/70 transition-colors hover:bg-[#432F2E]/10 hover:text-[#432F2E]"
+                        className="rounded-full p-1 text-[#1B0633]/70 transition-colors hover:bg-[#1B0633]/10 hover:text-[#1B0633]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
 
                     <div className="mt-2 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-full border border-[#432F2E]/25 bg-[#C4DAE8]/50">
+                      <div className="inline-flex items-center rounded-full border border-[#1B0633]/25 bg-[#D2F7FF]/50">
                         <button
                           type="button"
                           onClick={() =>
                             updateQuantity(item.productId, item.size, item.quantity - 1, item.colour)
                           }
                           aria-label="Decrease quantity"
-                          className="p-1.5 hover:bg-[#432F2E]/10 rounded-l-full"
+                          className="p-1.5 hover:bg-[#1B0633]/10 rounded-l-full"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
@@ -183,7 +183,7 @@ export default function CartDrawer() {
                             updateQuantity(item.productId, item.size, item.quantity + 1, item.colour)
                           }
                           aria-label="Increase quantity"
-                          className="p-1.5 hover:bg-[#432F2E]/10 rounded-r-full"
+                          className="p-1.5 hover:bg-[#1B0633]/10 rounded-r-full"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
@@ -206,30 +206,30 @@ export default function CartDrawer() {
             </div>
 
             {/* Footer / Coupon / Totals */}
-            <div className="border-t border-[#432F2E]/15 bg-[#FEEFB8] p-5">
+            <div className="border-t border-[#1B0633]/15 bg-[#FFD166] p-5">
               <form onSubmit={handleApplyCoupon} className="mb-3 flex gap-2">
                 <div className="relative flex-1">
-                  <Tag className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#432F2E]/60" />
+                  <Tag className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#1B0633]/60" />
                   <input
                     type="text"
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
                     placeholder="Promo code (e.g. WELCOME10)"
                     aria-label="Promo code"
-                    className="h-9 w-full rounded-full border border-[#432F2E]/25 bg-[#C4DAE8]/40 pl-8 pr-3 text-xs font-semibold text-[#432F2E] placeholder:text-[#432F2E]/55"
+                    className="h-9 w-full rounded-full border border-[#1B0633]/25 bg-[#D2F7FF]/40 pl-8 pr-3 text-xs font-semibold text-[#1B0633] placeholder:text-[#1B0633]/55"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={applying}
-                  className="h-9 rounded-full bg-[#432F2E] px-4 text-xs font-semibold text-[#FEEFB8] transition-colors hover:bg-[#5C4443] disabled:opacity-50"
+                  className="h-9 rounded-full bg-[#1B0633] px-4 text-xs font-semibold text-[#FFD166] transition-colors hover:bg-[#7B2CBF] disabled:opacity-50"
                 >
                   {applying ? "..." : "Apply"}
                 </button>
               </form>
 
               {couponCode && (
-                <div className="mb-3 flex items-center justify-between rounded-xl border border-[#432F2E]/20 bg-[#C4DAE8]/50 px-3 py-1.5 text-xs">
+                <div className="mb-3 flex items-center justify-between rounded-xl border border-[#1B0633]/20 bg-[#D2F7FF]/50 px-3 py-1.5 text-xs">
                   <span className="font-semibold">
                     Applied: <strong>{couponCode}</strong> ({couponDiscountPercent}% off)
                   </span>
@@ -244,11 +244,11 @@ export default function CartDrawer() {
               )}
 
               {couponError && (
-                <p className="mb-2 text-xs font-semibold text-[#432F2E]">{couponError}</p>
+                <p className="mb-2 text-xs font-semibold text-[#1B0633]">{couponError}</p>
               )}
 
               <div className="space-y-1.5 text-sm">
-                <div className="flex justify-between text-[#432F2E]/80">
+                <div className="flex justify-between text-[#1B0633]/80">
                   <span>Subtotal</span>
                   <span>₹{subtotal.toLocaleString("en-IN")}</span>
                 </div>
@@ -258,7 +258,7 @@ export default function CartDrawer() {
                     <span>−₹{discount.toLocaleString("en-IN")}</span>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-[#432F2E]/15 pt-2 text-base font-extrabold">
+                <div className="flex justify-between border-t border-[#1B0633]/15 pt-2 text-base font-extrabold">
                   <span>Total</span>
                   <span>₹{total.toLocaleString("en-IN")}</span>
                 </div>
@@ -268,14 +268,14 @@ export default function CartDrawer() {
                 <button
                   type="button"
                   onClick={closeCart}
-                  className="rounded-full border border-[#432F2E] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#432F2E] transition-colors hover:bg-[#432F2E]/10"
+                  className="rounded-full border border-[#1B0633] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#1B0633] transition-colors hover:bg-[#1B0633]/10"
                 >
                   Continue Shopping
                 </button>
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#432F2E] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#FEEFB8] transition-colors hover:bg-[#5C4443]"
+                  className="flex items-center justify-center gap-1.5 rounded-full bg-[#1B0633] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#FFD166] transition-colors hover:bg-[#7B2CBF]"
                 >
                   Checkout
                   <ArrowRight className="h-3.5 w-3.5" />
