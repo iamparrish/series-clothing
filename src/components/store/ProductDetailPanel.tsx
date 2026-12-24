@@ -152,7 +152,7 @@ export default function ProductDetailPanel({
   const mutedText = isDarkTheme ? "text-[#FFD166]/75" : "text-[#1B0633]/75";
   const pillBorder = isDarkTheme ? "border-[#FFD166]/30" : "border-[#1B0633]/25";
   const primaryBtn = isDarkTheme
-    ? "bg-[#FFD166] text-[#1B0633] hover:bg-[#FF6B57]"
+    ? "bg-[#FFD166] text-[#1B0633] hover:bg-[#FFE8A3]"
     : "bg-[#1B0633] text-[#FFD166] hover:bg-[#7B2CBF]";
   const secondaryBtn = isDarkTheme
     ? "border border-[#FFD166] text-[#FFD166] hover:bg-[#FFD166]/10"

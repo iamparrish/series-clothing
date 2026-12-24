@@ -1,7 +1,7 @@
-:HL["/series-clothing/_next/static/chunks/1t8nrzsuct331.css","style"]
+:HL["/series-clothing/_next/static/chunks/0pg2613tuqypc.css","style"]
 :HL["/series-clothing/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/series-clothing/_next/static/media/d90dd95b053d9495-s.p.3r2y_bth_sjsm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"women","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"collections","h":96,"c":"$Q2"}]]
-0:{"b":"NPk51YVV74xl9_rOhAFj5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"i5m3k-xdBy8Tt5CLo2Cvq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
