@@ -15,6 +15,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
   const { addItem, openCart, wishlist, toggleWishlist } = useCartStore();
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [sizePrompt, setSizePrompt] = useState(false);
+  const [hoverImgMounted, setHoverImgMounted] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, hovering: false });
   const cardRef = useRef<HTMLElement>(null);
 
@@ -69,6 +70,9 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
   return (
     <article
       ref={cardRef}
+      onMouseEnter={() => {
+        if (!hoverImgMounted) setHoverImgMounted(true);
+      }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -101,7 +105,7 @@ export default function ProductCard({ product, onInspect }: ProductCardProps) {
                 : "group-hover:scale-105"
             }`}
           />
-          {product.images[1]?.local && (
+          {hoverImgMounted && product.images[1]?.local && (
             <img
               src={product.images[1].local}
               alt={`${product.name} alternate view`}

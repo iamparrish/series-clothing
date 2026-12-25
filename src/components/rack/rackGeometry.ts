@@ -9,7 +9,7 @@ export function createCurvedGarmentGeometry(): {
 } {
   const width = 1.18;
   const height = 1.34;
-  const geometry = new THREE.PlaneGeometry(width, height, 20, 24);
+  const geometry = new THREE.PlaneGeometry(width, height, 14, 16);
   const pos = geometry.attributes.position;
   const baseZ = new Float32Array(pos.count);
 

@@ -26,7 +26,7 @@ const COLLECTION_HIGHLIGHTS = [
     subtitle: "Core Oversized Streetwear Pieces",
     description:
       "Heavyweight everyday silhouettes with distressed vintage graphics, minimal typography, and relaxed dropped shoulders.",
-    image: assetUrl("/images/products/week-days-like-this-vintage-graphic/img-3.png"),
+    image: assetUrl("/images/products/week-days-like-this-vintage-graphic/img-3.webp"),
     cta: "Explore Series Essentials",
   },
   {
@@ -35,7 +35,7 @@ const COLLECTION_HIGHLIGHTS = [
     subtitle: "Internet Culture & Desi Humour",
     description:
       "Unapologetic cultural references and bold statement prints engineered for everyday street conversation.",
-    image: assetUrl("/images/products/pavitra-paapi-oversized-t-shirt/img-3.png"),
+    image: assetUrl("/images/products/pavitra-paapi-oversized-t-shirt/img-3.webp"),
     cta: "Explore Meme Series",
   },
   {
@@ -44,7 +44,7 @@ const COLLECTION_HIGHLIGHTS = [
     subtitle: "Statement Back & Chest Typography",
     description:
       "Crisp editorial quotes with high-contrast back prints and effortless everyday fits.",
-    image: assetUrl("/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.png"),
+    image: assetUrl("/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.webp"),
     cta: "Explore Quotes Series",
   },
 ];

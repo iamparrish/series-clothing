@@ -7,18 +7,22 @@ import { Environment, Lightformer, ContactShadows, Sparkles } from "@react-three
 
 interface ChromeRailProps {
   visibleSpan: number; // Visible architectural rack frame width in world units
-  revealProgress: number; // 0..1 for opening animation draw-across
+  revealProgress?: number; // 0..1 for opening animation draw-across
+  revealProgressRef?: React.MutableRefObject<number>;
   hidden?: boolean;
   spotlightX?: number;
+  spotlightXRef?: React.MutableRefObject<number>;
   isDarkTheme?: boolean;
   reducedMotion?: boolean;
 }
 
 export default function ChromeRail({
   visibleSpan,
-  revealProgress,
+  revealProgress = 1,
+  revealProgressRef,
   hidden = false,
   spotlightX = 0,
+  spotlightXRef,
   isDarkTheme = false,
   reducedMotion = false,
 }: ChromeRailProps) {
@@ -29,25 +33,27 @@ export default function ChromeRail({
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
+    const targetSpot = spotlightXRef ? spotlightXRef.current : spotlightX;
     if (focusLightRef.current) {
       focusLightRef.current.position.x = THREE.MathUtils.lerp(
         focusLightRef.current.position.x,
-        spotlightX,
+        targetSpot,
         1 - Math.exp(-8 * delta)
       );
     }
     if (floorHaloRef.current) {
       floorHaloRef.current.position.x = THREE.MathUtils.lerp(
         floorHaloRef.current.position.x,
-        spotlightX,
+        targetSpot,
         1 - Math.exp(-8 * delta)
       );
     }
+    void revealProgressRef;
   });
 
   const studioLights = useMemo(
     () => (
-      <Environment resolution={128}>
+      <Environment resolution={64}>
         <Lightformer
           form="rect"
           intensity={1.7}
@@ -107,7 +113,7 @@ export default function ChromeRail({
       {/* Subtle Floating Dust Particles */}
       {!reducedMotion && (
         <Sparkles
-          count={22}
+          count={12}
           scale={[9, 3.6, 3.5]}
           position={[0, 0.2, 0.4]}
           size={1.4}

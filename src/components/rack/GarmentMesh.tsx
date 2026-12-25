@@ -14,12 +14,16 @@ interface GarmentMeshProps {
   product: Product;
   index: number;
   baseX: number;
-  rackOffset: number;
-  dragVelocity: number;
+  rackOffset?: number;
+  dragVelocity?: number;
+  dropProgress?: number;
+  rackOffsetRef?: React.MutableRefObject<number>;
+  dragVelocityRef?: React.MutableRefObject<number>;
+  dropProgressRef?: React.MutableRefObject<number>;
+  centerIdx?: number;
   hoveredIndex: number | null;
   selectedId: number | null;
   isMobile: boolean;
-  dropProgress: number;
   reducedMotion: boolean;
   inspectTilt: { x: number; y: number };
   inspectZoom: number;
@@ -34,12 +38,16 @@ export default function GarmentMesh({
   product,
   index,
   baseX,
-  rackOffset,
-  dragVelocity,
+  rackOffset = 0,
+  dragVelocity = 0,
+  dropProgress = 1,
+  rackOffsetRef,
+  dragVelocityRef,
+  dropProgressRef,
+  centerIdx = 0,
   hoveredIndex,
   selectedId,
   isMobile,
-  dropProgress,
   reducedMotion,
   inspectTilt,
   inspectZoom,
@@ -60,8 +68,11 @@ export default function GarmentMesh({
   const isAnySelected = selectedId !== null;
   const isHovered = hoveredIndex === index && !isAnySelected;
 
-  const distFromCenter = Math.abs(baseX - rackOffset);
-  const shouldLoadTexture = isSelected || modalCentered || distFromCenter < visibleLimitX + 4.5;
+  const shouldLoadTexture =
+    isSelected ||
+    modalCentered ||
+    Math.abs(index - centerIdx) <= 4 ||
+    Math.abs(baseX - rackOffset) < visibleLimitX + 4.0;
 
   useEffect(() => {
     if (!shouldLoadTexture || frontTexture) return;
@@ -75,7 +86,7 @@ export default function GarmentMesh({
           return;
         }
         tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 16;
+        tex.anisotropy = 4;
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.magFilter = THREE.LinearFilter;
         tex.generateMipmaps = true;
@@ -88,7 +99,7 @@ export default function GarmentMesh({
           loader.load(product.images[0].local, (fallbackTex) => {
             if (!active) return;
             fallbackTex.colorSpace = THREE.SRGBColorSpace;
-            fallbackTex.anisotropy = 8;
+            fallbackTex.anisotropy = 4;
             setFrontTexture(fallbackTex);
           });
         }
@@ -109,7 +120,7 @@ export default function GarmentMesh({
         return;
       }
       tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 16;
+      tex.anisotropy = 4;
       tex.minFilter = THREE.LinearMipmapLinearFilter;
       tex.magFilter = THREE.LinearFilter;
       setBackTexture(tex);
@@ -141,6 +152,15 @@ export default function GarmentMesh({
     const delta = Math.min(rawDelta, 0.05);
     if (!pivotRef.current || !garmentGroupRef.current) return;
 
+    const activeOffset = rackOffsetRef ? rackOffsetRef.current : rackOffset;
+    const activeVel = dragVelocityRef ? dragVelocityRef.current : dragVelocity;
+    const activeDrop = dropProgressRef ? dropProgressRef.current : dropProgress;
+
+    const relX = baseX - activeOffset;
+    const isVisible = isSelected || modalCentered || Math.abs(relX) <= visibleLimitX + 0.35;
+    pivotRef.current.visible = isVisible;
+    if (!isVisible) return;
+
     let neighborPush = 0;
     if (hoveredIndex !== null && hoveredIndex !== index && !isAnySelected) {
       const dist = index - hoveredIndex;
@@ -150,10 +170,9 @@ export default function GarmentMesh({
     }
 
     const staggerDelay = Math.min(0.6, (index % 8) * 0.06);
-    const localDrop = Math.max(0, Math.min(1, (dropProgress - staggerDelay) / 0.4));
+    const localDrop = Math.max(0, Math.min(1, (activeDrop - staggerDelay) / 0.4));
     const dropOffsetY = reducedMotion ? 0 : (1 - localDrop) * 0.95;
 
-    const relX = baseX - rackOffset;
     const isCentered = Math.abs(relX) < 0.72 && !isAnySelected;
 
     let targetX = relX + neighborPush;
@@ -189,7 +208,7 @@ export default function GarmentMesh({
     if (!reducedMotion && !isSelected) {
       const stiffness = 24 + (index % 4) * 2.5;
       const damping = 5.2;
-      const targetForce = THREE.MathUtils.clamp(-dragVelocity * 0.036, -0.14, 0.14);
+      const targetForce = THREE.MathUtils.clamp(-activeVel * 0.036, -0.14, 0.14);
       const accel = (targetForce - swingState.current.angle) * stiffness - swingState.current.velocity * damping;
       swingState.current.velocity += accel * delta;
       swingState.current.angle += swingState.current.velocity * delta;
@@ -217,11 +236,11 @@ export default function GarmentMesh({
     garmentGroupRef.current.rotation.y = currentRotY.current;
     garmentGroupRef.current.rotation.x = currentRotX.current;
 
-    // Gentle living cloth ripple along the lower garment hem
-    if (!reducedMotion && (isHovered || isSelected || isCentered || Math.abs(dragVelocity) > 0.05)) {
+    // Gentle living cloth ripple along the lower garment hem (only when hovered, selected, or moving)
+    if (!reducedMotion && (isHovered || isSelected || Math.abs(activeVel) > 0.08)) {
       const pos = geometry.attributes.position;
       const t = state.clock.elapsedTime * 2.4 + index * 1.1;
-      const amp = Math.min(0.026, 0.008 + Math.abs(dragVelocity) * 0.012);
+      const amp = Math.min(0.024, 0.008 + Math.abs(activeVel) * 0.012);
       for (let i = 0; i < pos.count; i++) {
         const x = pos.getX(i);
         const y = pos.getY(i);
@@ -231,10 +250,6 @@ export default function GarmentMesh({
       pos.needsUpdate = true;
     }
   });
-
-  if (!isSelected && !modalCentered && distFromCenter > visibleLimitX - 0.18) {
-    return null;
-  }
 
   const activeTexture = showingBack && backTexture ? backTexture : frontTexture;
   const opacity = isAnySelected && !isSelected ? 0.26 : 1;

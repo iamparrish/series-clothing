@@ -97,19 +97,19 @@ export default function RackStudio({
 }: RackStudioProps) {
   const [webglSupported, setWebglSupported] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
+  const [isOffscreen, setIsOffscreen] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(1280);
-  const [scrollY, setScrollY] = useState(0);
 
   // Opening animation state
   const [introDone, setIntroDone] = useState(false);
   const [introStage, setIntroStage] = useState<"butter" | "blue" | "done">("butter");
   const [railReveal, setRailReveal] = useState(0);
-  const [dropProgress, setDropProgress] = useState(0);
+  const dropProgressRef = useRef(0);
   const [uiOpacity, setUiOpacity] = useState(0);
   const introTlRef = useRef<gsap.core.Timeline | null>(null);
 
-  // Rack physics & selection
+  // Rack physics & selection (all continuous motion stored in refs -> 0 per-frame React re-renders!)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [inspectTilt, setInspectTilt] = useState({ x: 0, y: 0 });
@@ -119,9 +119,12 @@ export default function RackStudio({
   const rackOffsetRef = useRef(0);
   const targetOffsetRef = useRef(0);
   const velocityRef = useRef(0);
+  const spotlightXRef = useRef(0);
   const pointerParallaxRef = useRef({ x: 0, y: 0 });
-  const [renderOffset, setRenderOffset] = useState(0);
-  const [renderVelocity, setRenderVelocity] = useState(0);
+  const wordmarkRef = useRef<HTMLParagraphElement>(null);
+  const stageWrapperRef = useRef<HTMLDivElement>(null);
+  const scrollYRef = useRef(0);
+  const [centerIdx, setCenterIdx] = useState(0);
 
   const dragRef = useRef<{
     active: boolean;
@@ -178,7 +181,14 @@ export default function RackStudio({
     let sRaf = 0;
     const onScroll = () => {
       cancelAnimationFrame(sRaf);
-      sRaf = requestAnimationFrame(() => setScrollY(window.scrollY || 0));
+      sRaf = requestAnimationFrame(() => {
+        const y = window.scrollY || 0;
+        scrollYRef.current = y;
+        setIsOffscreen(y > window.innerHeight * 0.92);
+        if (stageWrapperRef.current) {
+          stageWrapperRef.current.style.transform = `translate3d(0, ${Math.min(40, y * 0.06)}px, 0) scale(${Math.max(0.95, 1 - y * 0.0001)})`;
+        }
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -191,12 +201,12 @@ export default function RackStudio({
     };
   }, []);
 
-  // GSAP Opening Animation (~3s, skippable)
+  // GSAP Opening Animation (~1.5s, skippable)
   const skipIntro = useCallback(() => {
     introTlRef.current?.kill();
     setIntroStage("done");
     setRailReveal(1);
-    setDropProgress(1);
+    dropProgressRef.current = 1;
     setUiOpacity(1);
     setIntroDone(true);
     sessionStorage.setItem("series-intro-seen", "1");
@@ -218,11 +228,11 @@ export default function RackStudio({
       },
     });
 
-    tl.to({}, { duration: 0.75 })
+    tl.to({}, { duration: 0.4 })
       .call(() => setIntroStage("blue"))
       .to(animState, {
         rail: 1,
-        duration: 0.65,
+        duration: 0.45,
         ease: "power3.out",
         onUpdate: () => setRailReveal(animState.rail),
       })
@@ -230,21 +240,23 @@ export default function RackStudio({
         animState,
         {
           drop: 1,
-          duration: 1.05,
+          duration: 0.72,
           ease: "power2.out",
-          onUpdate: () => setDropProgress(animState.drop),
+          onUpdate: () => {
+            dropProgressRef.current = animState.drop;
+          },
         },
-        "-=0.25"
+        "-=0.2"
       )
       .to(
         animState,
         {
           ui: 1,
-          duration: 0.55,
+          duration: 0.4,
           ease: "power2.out",
           onUpdate: () => setUiOpacity(animState.ui),
         },
-        "-=0.35"
+        "-=0.28"
       );
 
     introTlRef.current = tl;
@@ -262,37 +274,40 @@ export default function RackStudio({
 
     if (introDone && !reducedMotion) {
       const dropState = { p: 0 };
-      setDropProgress(0);
+      dropProgressRef.current = 0;
       const t = gsap.to(dropState, {
         p: 1,
-        duration: 0.75,
+        duration: 0.65,
         ease: "power2.out",
-        onUpdate: () => setDropProgress(dropState.p),
+        onUpdate: () => {
+          dropProgressRef.current = dropState.p;
+        },
       });
       return () => {
         t.kill();
       };
+    } else {
+      dropProgressRef.current = 1;
     }
   }, [activeCollection, filteredProducts.length, maxOffset, itemSpacing, introDone, reducedMotion]);
 
-  // Smooth inertia physics loop for rack offset & swing velocity
+  // Smooth inertia physics loop (updates refs & wordmark DOM transform with 0 per-frame React re-renders)
   useEffect(() => {
     let rafId = 0;
     let lastTime = performance.now();
+    let prevSnapped = -1;
 
     const tick = (now: number) => {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
       if (!dragRef.current.active) {
-        // Apply momentum
         if (Math.abs(velocityRef.current) > 0.002) {
           targetOffsetRef.current += velocityRef.current * dt * 16;
           velocityRef.current *= Math.pow(0.88, dt * 60);
         } else {
           velocityRef.current = 0;
         }
-        // Soft elastic bounds
         if (targetOffsetRef.current < 0) {
           targetOffsetRef.current = THREE.MathUtils.lerp(targetOffsetRef.current, 0, 1 - Math.exp(-10 * dt));
         } else if (targetOffsetRef.current > maxOffset) {
@@ -303,17 +318,32 @@ export default function RackStudio({
       const prev = rackOffsetRef.current;
       const next = THREE.MathUtils.lerp(prev, targetOffsetRef.current, 1 - Math.exp(-11 * dt));
       rackOffsetRef.current = next;
-      const instVel = (next - prev) / Math.max(dt, 0.008);
 
-      setRenderOffset(next);
-      setRenderVelocity(instVel);
+      if (wordmarkRef.current && !selectedProduct) {
+        wordmarkRef.current.style.transform = `translate3d(${-next * 26 - scrollYRef.current * 0.14}px, ${-4 + scrollYRef.current * 0.04}%, 0)`;
+      }
+
+      const snapped =
+        filteredProducts.length > 0
+          ? Math.max(0, Math.min(filteredProducts.length - 1, Math.round(next / itemSpacing)))
+          : -1;
+      if (snapped !== prevSnapped) {
+        prevSnapped = snapped;
+        setCenterIdx(snapped);
+      }
+
+      spotlightXRef.current = selectedProduct
+        ? -1.02
+        : hoveredIndex !== null
+        ? hoveredIndex * itemSpacing - next
+        : 0;
 
       rafId = requestAnimationFrame(tick);
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [maxOffset]);
+  }, [maxOffset, itemSpacing, filteredProducts.length, selectedProduct, hoveredIndex]);
 
   // Open / close Product View + browser Back button & Esc support
   const openProductView = useCallback((product: Product) => {
@@ -463,10 +493,6 @@ export default function RackStudio({
 
   const studioTheme = getCollectionStudioTheme(selectedProduct);
   const hoveredProduct = hoveredIndex !== null ? filteredProducts[hoveredIndex] : null;
-  const centerIdx =
-    filteredProducts.length > 0
-      ? Math.max(0, Math.min(filteredProducts.length - 1, Math.round(renderOffset / itemSpacing)))
-      : -1;
   const spotlightProduct = hoveredProduct || (centerIdx >= 0 ? filteredProducts[centerIdx] : null);
   const selectedIdx = selectedProduct
     ? filteredProducts.findIndex((p) => p.id === selectedProduct.id)
@@ -551,16 +577,15 @@ export default function RackStudio({
         }}
       />
 
-      {/* Giant Faded Parallax Wordmark Behind Rack (scrolls + drags in 3D depth) */}
+      {/* Giant Faded Parallax Wordmark Behind Rack (updated via ref without React re-renders) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden select-none"
       >
         <p
+          ref={wordmarkRef}
           style={{
-            transform: selectedProduct
-              ? "translate3d(0, -10%, 0)"
-              : `translate3d(${-renderOffset * 26 - scrollY * 0.14}px, ${-4 + scrollY * 0.04}%, 0)`,
+            transform: selectedProduct ? "translate3d(0, -10%, 0)" : undefined,
             opacity: uiOpacity,
           }}
           className={`font-heading whitespace-nowrap px-6 text-center text-[17vw] font-black leading-none tracking-tighter transition-colors duration-700 sm:text-[14vw] ${
@@ -680,14 +705,9 @@ export default function RackStudio({
           </div>
         </div>
       ) : (
-        /* 3D Interactive Rack Canvas (starts cleanly below the top editorial bar & pills + smooth scroll depth) */
+        /* 3D Interactive Rack Canvas (pauses automatically when scrolled past hero) */
         <div
-          style={{
-            transform:
-              !selectedProduct && !reducedMotion
-                ? `translate3d(0, ${Math.min(40, scrollY * 0.06)}px, 0) scale(${Math.max(0.95, 1 - scrollY * 0.0001)})`
-                : undefined,
-          }}
+          ref={stageWrapperRef}
           className={`absolute inset-x-0 bottom-0 z-10 touch-pan-y transition-transform duration-75 ${
             selectedProduct ? "top-0" : "top-[198px] sm:top-[136px]"
           }`}
@@ -698,9 +718,8 @@ export default function RackStudio({
           onWheel={handleStageWheel}
         >
           <Canvas
-            shadows
-            dpr={[1, 2]}
-            frameloop={tabHidden ? "never" : "always"}
+            dpr={[1, 1.5]}
+            frameloop={tabHidden || isOffscreen ? "never" : "always"}
             camera={{ position: [0, 0.34, 6.75], fov: 32, near: 0.1, far: 40 }}
             gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
           >
@@ -717,13 +736,7 @@ export default function RackStudio({
               hidden={Boolean(selectedProduct)}
               isDarkTheme={studioTheme.isDark}
               reducedMotion={reducedMotion}
-              spotlightX={
-                selectedProduct
-                  ? -1.02
-                  : hoveredIndex !== null
-                  ? hoveredIndex * itemSpacing - renderOffset
-                  : 0
-              }
+              spotlightXRef={spotlightXRef}
             />
 
             {filteredProducts.map((product, idx) => (
@@ -732,12 +745,13 @@ export default function RackStudio({
                 product={product}
                 index={idx}
                 baseX={idx * itemSpacing}
-                rackOffset={renderOffset}
-                dragVelocity={renderVelocity}
+                rackOffsetRef={rackOffsetRef}
+                dragVelocityRef={velocityRef}
+                dropProgressRef={dropProgressRef}
+                centerIdx={centerIdx}
                 hoveredIndex={hoveredIndex}
                 selectedId={selectedProduct?.id ?? null}
                 isMobile={viewportWidth < 768}
-                dropProgress={dropProgress}
                 reducedMotion={reducedMotion}
                 inspectTilt={inspectTilt}
                 inspectZoom={inspectZoom}

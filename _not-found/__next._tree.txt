@@ -1,4 +1,4 @@
-:HL["/series-clothing/_next/static/chunks/0pg2613tuqypc.css","style"]
+:HL["/series-clothing/_next/static/chunks/0ibgyl0421atz.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"i5m3k-xdBy8Tt5CLo2Cvq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"rZ_FCTcMnyOZRuQTcB3vW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

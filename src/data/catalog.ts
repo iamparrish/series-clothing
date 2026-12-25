@@ -116,25 +116,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "Not every memorable evening needs a weekend. WEEK DAYS LIKE THIS captures the nostalgia of sitting with friends, sharing endless conversations, and turning ordinary weekdays into unforgettable memories. A graphic that celebrates friendship, freedom, and the beauty of spontaneous plans. GOOD COMPANY. RANDOM PLANS. WEEK DAYS LIKE THIS.",
     "images": [
       {
-        "local": "/images/products/week-days-like-this-vintage-graphic/img-1.png",
+        "local": "/images/products/week-days-like-this-vintage-graphic/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/21-12-26.png",
         "alt": "ChatGPT said: WEEK DAYS LIKE THIS – Vintage Graphic",
         "name": "ChatGPT said: WEEK DAYS LIKE THIS – Vintage Graphic"
       },
       {
-        "local": "/images/products/week-days-like-this-vintage-graphic/img-2.png",
+        "local": "/images/products/week-days-like-this-vintage-graphic/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/21-12-26-3.png",
         "alt": "WEEK DAYS LIKE THIS – Vintage Graphic",
         "name": "21-12-26-3"
       },
       {
-        "local": "/images/products/week-days-like-this-vintage-graphic/img-3.png",
+        "local": "/images/products/week-days-like-this-vintage-graphic/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/21-12-26-2.png",
         "alt": "ChatGPT said: WEEK DAYS LIKE THIS – Vintage Graphic",
         "name": "ChatGPT said: WEEK DAYS LIKE THIS – Vintage Graphic"
       }
     ],
-    "cutoutImage": "/images/cutouts/week-days-like-this-vintage-graphic.png",
+    "cutoutImage": "/images/cutouts/week-days-like-this-vintage-graphic.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -288,37 +288,37 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "Being different is a design choice. UNIQUE DESIGN celebrates individuality through bold typography and expressive artwork. Minimal in placement but strong in personality, this T-shirt is made for those who believe that personal style should never look ordinary. STAY DIFFERENT. BE THE DESIGN.",
     "images": [
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-1.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26-unique.5-scaled.png",
         "alt": "UNIQUE DESIGN – Minimal Typography Oversized T-Shirt",
         "name": "UNIQUE DESIGN – Minimal Typography Oversized T-Shirt"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-2.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26-unique.3-scaled.png",
         "alt": "UNIQUE DESIGN – Minimal Typography",
         "name": "12-12-26 unique.3"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-3.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26-unique.2-scaled.png",
         "alt": "UNIQUE DESIGN – Minimal Typography",
         "name": "12-12-26 unique.2"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-4.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26-unique.1-scaled.png",
         "alt": "UNIQUE DESIGN – Minimal Typography",
         "name": "12-12-26 unique.1"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-5.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt-copy/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26-unique.4-scaled.png",
         "alt": "UNIQUE DESIGN – Minimal Typography Oversized T-Shirt",
         "name": "UNIQUE DESIGN – Minimal Typography Oversized T-Shirt"
       }
     ],
-    "cutoutImage": "/images/cutouts/dsa-exclusive-oversized-t-shirt-copy.png",
+    "cutoutImage": "/images/cutouts/dsa-exclusive-oversized-t-shirt-copy.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -433,31 +433,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "Not every statement needs to be serious. Inspired by desi meme culture and everyday banter, this graphic tee brings humour, confidence, and a little attitude to your outfit. Made for those who speak fluent sarcasm and don’t mind letting their T-shirt do the talking. DESI HUMOUR. ZERO FILTER. FULL ATTITUDE.",
     "images": [
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-1.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26.4-scaled.png",
         "alt": "DSA exclusive Oversized T-Shirt",
         "name": "DSA exclusive Oversized T-Shirt"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-2.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26.1-scaled.png",
         "alt": "DSA exclusive",
         "name": "DSA exclusive Oversized T-Shirt"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-3.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26.2-scaled.png",
         "alt": "DSA exclusive",
         "name": "DSA exclusive Oversized T-Shirt"
       },
       {
-        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-4.png",
+        "local": "/images/products/dsa-exclusive-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/12/12-12-26.3-scaled.png",
         "alt": "DSA exclusive",
         "name": "DSA exclusive Oversized T-Shirt"
       }
     ],
-    "cutoutImage": "/images/cutouts/dsa-exclusive-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/dsa-exclusive-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -519,31 +519,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-1.png",
+        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/vegitarian.png",
         "alt": "Vagitarian Fruit Medley Oversized Graphic T-Shirt – White",
         "name": "Vagitarian Fruit Medley Oversized Graphic T-Shirt – White"
       },
       {
-        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-2.png",
+        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/2.png",
         "alt": "Vagitarian Fruit Medley",
         "name": "2"
       },
       {
-        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-3.png",
+        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/3.png",
         "alt": "Vagitarian Fruit Medley",
         "name": "3"
       },
       {
-        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-4.png",
+        "local": "/images/products/vagitarian-fruit-medley-oversized-graphic-t-shirt-white/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/4.png",
         "alt": "Vagitarian Fruit Medley",
         "name": "4"
       }
     ],
-    "cutoutImage": "/images/cutouts/vagitarian-fruit-medley-oversized-graphic-t-shirt-white.png",
+    "cutoutImage": "/images/cutouts/vagitarian-fruit-medley-oversized-graphic-t-shirt-white.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -665,31 +665,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "RED FLAGS FUCK BETTER. More than just a graphic, this design captures a bold, rebellious attitude with a touch of vintage-inspired artistic expression. The powerful typography and striking red flag artwork create a statement that refuses to blend into the crowd. BREAK THE RULES. WEAR YOUR ATTITUDE.",
     "images": [
       {
-        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-1.png",
+        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/mock-3.png",
         "alt": "RED FLAGS – FUCK BETTER OVERSIZED T-SHIRT",
         "name": "RED FLAGS – FUCK BETTER OVERSIZED T-SHIRT"
       },
       {
-        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-2.png",
+        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/mock-2.png",
         "alt": "RED FLAGS – FUCK BETTER",
         "name": "mock-2"
       },
       {
-        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-3.png",
+        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Gemini_Generated_Image_m3ojr4m3ojr4m3oj.png",
         "alt": "RED FLAGS – FUCK BETTER",
         "name": "Gemini_Generated_Image_m3ojr4m3ojr4m3oj"
       },
       {
-        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-4.png",
+        "local": "/images/products/red-flags-fuck-better-oversized-tee/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/mock.png",
         "alt": "RED FLAGS – FUCK BETTER",
         "name": "mock"
       }
     ],
-    "cutoutImage": "/images/cutouts/red-flags-fuck-better-oversized-tee.png",
+    "cutoutImage": "/images/cutouts/red-flags-fuck-better-oversized-tee.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -815,37 +815,37 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "Some things are priceless, but kisses come with a coupon. FREE KISSES brings humour, personality, and a touch of nostalgia to everyday streetwear. A playful design made for those who don’t take fashion too seriously. KEEP THE COUPON. SPREAD THE LOVE.",
     "images": [
       {
-        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-1.png",
+        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Contemplative-Hoodie-Fashion-Portrait.png",
         "alt": "FREE KISSES – Coupon Patch Oversized Hoodie",
         "name": "FREE KISSES – Coupon Patch Oversized Hoodie"
       },
       {
-        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-2.png",
+        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Maroon-Hoodie-Coupon-Portrait.png",
         "alt": "FREE KISSES – Coupon Patch",
         "name": "Maroon Hoodie Coupon Portrait"
       },
       {
-        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-3.png",
+        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Dull-Maroon-Free-Kisses-Hoodie-Patch.png",
         "alt": "FREE KISSES – Coupon Patch",
         "name": "Dull Maroon “Free Kisses” Hoodie Patch"
       },
       {
-        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-4.png",
+        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Burgundy-Hoodie-Fashion-Portrait.png",
         "alt": "FREE KISSES – Coupon Patch",
         "name": "Burgundy Hoodie Fashion Portrait"
       },
       {
-        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-5.png",
+        "local": "/images/products/free-kisses-coupon-patch-oversized-hoodie/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Maroon-Hoodie-with-Free-Kisses-Patch.png",
         "alt": "FREE KISSES – Coupon Patch",
         "name": "Maroon Hoodie with Free Kisses Patch"
       }
     ],
-    "cutoutImage": "/images/cutouts/free-kisses-coupon-patch-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/free-kisses-coupon-patch-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -971,37 +971,37 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "Confident, unapologetic, and effortlessly expressive. The BADDIE Hoodie celebrates individuality through playful artwork and bold visual storytelling. A little attitude goes a long way. OWN YOUR ATTITUDE. DEFINE YOUR STYLE.",
     "images": [
       {
-        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-1.png",
+        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Concrete-Hoodie-Portrait-1.png",
         "alt": "BADDIe – Vintage Patchwork Graphic Oversized Hoodie",
         "name": "BADDIe – Vintage Patchwork Graphic Oversized Hoodie"
       },
       {
-        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-2.png",
+        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Grey-Hoodie-with-Chटपटि-Baddie-Patch.png",
         "alt": "BADDIE – Vintage Patchwork Graphic",
         "name": "Grey Hoodie with Chटपटि Baddie Patch"
       },
       {
-        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-3.png",
+        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Detailed-Gray-Hoodie-with-Baddie-Patch.png",
         "alt": "BADDIE – Vintage Patchwork Graphic",
         "name": "Detailed Gray Hoodie with Baddie Patch"
       },
       {
-        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-4.png",
+        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Baddie-in-Grey-Hoodie-2.png",
         "alt": "BADDIE – Vintage Patchwork Graphic",
         "name": "Urban Baddie in Grey Hoodie-2"
       },
       {
-        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-5.png",
+        "local": "/images/products/baddie-vintage-patchwork-graphic-oversized-hoodie/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Streetwear-Portrait-with-चमची-Baddie-Hoodie.png",
         "alt": "BADDIE – Vintage Patchwork Graphic",
         "name": "Streetwear Portrait with “चमची Baddie” Hoodie"
       }
     ],
-    "cutoutImage": "/images/cutouts/baddie-vintage-patchwork-graphic-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/baddie-vintage-patchwork-graphic-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -1127,37 +1127,37 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "A little love, a little attitude, and a whole lot of personality. The LOVE YOU MORE Hoodie turns a playful expression into a standout streetwear statement. WEAR THE LOVE. OWN THE VIBE.",
     "images": [
       {
-        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-1.png",
+        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Steps-Portrait-in-Love-Hoodie.png",
         "alt": "LOVE YOU MORE – Patchwork Graphic Oversized Hoodie",
         "name": "LOVE YOU MORE – Patchwork Graphic Oversized Hoodie"
       },
       {
-        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-2.png",
+        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Contemplative-Hoodie-Portrait-by-Stone-Pillar.png",
         "alt": "LOVE YOU MORE – Patchwork Graphic",
         "name": "Contemplative Hoodie Portrait by Stone Pillar"
       },
       {
-        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-3.png",
+        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Love-You-More-Hoodie-Portrait.png",
         "alt": "LOVE YOU MORE – Patchwork Graphic",
         "name": "Love You More Hoodie Portrait"
       },
       {
-        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-4.png",
+        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Lower-Love-You-More-Hoodie-Patch.png",
         "alt": "LOVE YOU MORE – Patchwork Graphic",
         "name": "Lower “Love You More” Hoodie Patch"
       },
       {
-        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-5.png",
+        "local": "/images/products/love-you-more-patchwork-graphic-oversized-hoodie/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Love-You-More-Hoodie-Patch.png",
         "alt": "LOVE YOU MORE – Patchwork Graphic",
         "name": "Love You More Hoodie Patch"
       }
     ],
-    "cutoutImage": "/images/cutouts/love-you-more-patchwork-graphic-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/love-you-more-patchwork-graphic-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -1283,37 +1283,37 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "Not every statement needs to be serious. CRAZY BULL celebrates bold personalities, playful expressions, and the freedom to stand out. Its quirky artwork and vintage-inspired patch bring a fun twist to everyday streetwear. STAY BOLD. STAY UNPREDICTABLE.",
     "images": [
       {
-        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-1.png",
+        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Streetwear-Portrait-with-Bull-Patch.png",
         "alt": "CRAZY BULL – Patchwork Graphic Oversized Hoodie",
         "name": "CRAZY BULL – Patchwork Graphic Oversized Hoodie"
       },
       {
-        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-2.png",
+        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Off-White-Hoodie-with-Quirky-Bull-Patch.png",
         "alt": "CRAZY BULL – Patchwork Graphic",
         "name": "Off-White Hoodie with Quirky Bull Patch"
       },
       {
-        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-3.png",
+        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Off-White-Hoodie-Portrait-with-Bull-Patch.png",
         "alt": "CRAZY BULL – Patchwork Graphic Oversized Hoodie",
         "name": "CRAZY BULL – Patchwork Graphic Oversized Hoodie"
       },
       {
-        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-4.png",
+        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Thoughtful-Urban-Hoodie-Portrait.png",
         "alt": "CRAZY BULL – Patchwork Graphic",
         "name": "Thoughtful Urban Hoodie Portrait"
       },
       {
-        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-5.png",
+        "local": "/images/products/crazy-bull-patchwork-graphic-oversized-hoodie/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Rust-Red-Bull-Patch-Hoodie.png",
         "alt": "CRAZY BULL – Patchwork Graphic",
         "name": "Rust-Red Bull Patch Hoodie"
       }
     ],
-    "cutoutImage": "/images/cutouts/crazy-bull-patchwork-graphic-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/crazy-bull-patchwork-graphic-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -1439,31 +1439,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "NO RISK, NO STORY. Life gets interesting when you step outside the ordinary. Inspired by nostalgic imagery and playful visual storytelling, this design celebrates taking chances, embracing the unexpected, and making your own story. TAKE THE RISK. MAKE THE STORY.",
     "images": [
       {
-        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-1.png",
+        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Cool-by-the-Glass-Facade.png",
         "alt": "NO RISK, NO STORY – Patchwork Graphic Oversized Hoodie",
         "name": "NO RISK, NO STORY – Patchwork Graphic Oversized Hoodie"
       },
       {
-        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-2.png",
+        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Portrait-with-No-Risk-Hoodie.png",
         "alt": "NO RISK, NO STORY – Patchwork Graphic",
         "name": "Urban Portrait with No Risk Hoodie"
       },
       {
-        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-3.png",
+        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/No-Risk-No-Story-Hoodie-Patch.png",
         "alt": "NO RISK, NO STORY – Patchwork Graphic",
         "name": "No Risk, No Story Hoodie Patch"
       },
       {
-        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-4.png",
+        "local": "/images/products/no-risk-no-story-patchwork-graphic-oversized-hoodie/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Streetwear-Portrait-with-Graphic-Hoodie.png",
         "alt": "NO RISK, NO STORY – Patchwork Graphic",
         "name": "Urban Streetwear Portrait with Graphic Hoodie"
       }
     ],
-    "cutoutImage": "/images/cutouts/no-risk-no-story-patchwork-graphic-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/no-risk-no-story-patchwork-graphic-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -1589,25 +1589,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "LIFE IS EXPENSIVE. THE BILL IS PERSONAL. A sarcastic take on life’s choices, habits, and consequences. Designed like a receipt for existence, this artwork uses dark humour and unconventional typography to turn everyday realities into a bold streetwear statement. NO REFUNDS. NO EXCHANGES. JUST LIFE.",
     "images": [
       {
-        "local": "/images/products/life-bill-statement-patchwork-oversized-hoodie/img-1.png",
+        "local": "/images/products/life-bill-statement-patchwork-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Hoodie-Portrait-with-Life-Bill-Patch.png",
         "alt": "LIFE BILL – Statement Patchwork Oversized Hoodie",
         "name": "Urban Hoodie Portrait with Life Bill Patch"
       },
       {
-        "local": "/images/products/life-bill-statement-patchwork-oversized-hoodie/img-2.png",
+        "local": "/images/products/life-bill-statement-patchwork-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Black-Hoodie-with-Frayed-Life-Bill-Patch.png",
         "alt": "LIFE BILL – Statement Patchwork Oversized Hoodie",
         "name": "LIFE BILL – Statement Patchwork Oversized Hoodie"
       },
       {
-        "local": "/images/products/life-bill-statement-patchwork-oversized-hoodie/img-3.png",
+        "local": "/images/products/life-bill-statement-patchwork-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Life-Bill-Fashion-Portrait.png",
         "alt": "LIFE BILL – Statement Patchwork",
         "name": "Urban Life Bill Fashion Portrait"
       }
     ],
-    "cutoutImage": "/images/cutouts/life-bill-statement-patchwork-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/life-bill-statement-patchwork-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -1733,31 +1733,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "A LITTLE RETRO. A LOT OF ATTITUDE. Inspired by vintage soda-can graphics and nostalgic pop-art aesthetics, this design transforms an everyday object into a playful streetwear statement. The contrast between the bold black hoodie and colourful chest patch creates an effortlessly distinctive look. OLD-SCHOOL VIBES. NEW-SCHOOL STYLE.",
     "images": [
       {
-        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-1.png",
+        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Curly-Streetwear-Portrait-on-City-Steps.png",
         "alt": "DIET COKE – Patchwork Graphic",
         "name": "Curly Streetwear Portrait on City Steps"
       },
       {
-        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-2.png",
+        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Cool-with-a-Colorful-Diet-Patch.png",
         "alt": "DIET COKE – Patchwork Graphic",
         "name": "Urban Cool with a Colorful Diet Patch"
       },
       {
-        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-3.png",
+        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Urban-Style-with-Diet-Soda-Graphic.png",
         "alt": "DIET – Patchwork Graphic Oversized Hoodie",
         "name": "DIET – Patchwork Graphic Oversized Hoodie"
       },
       {
-        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-4.png",
+        "local": "/images/products/diet-coke-patchwork-graphic-oversized-hoodie/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/11/Crushed-RC-Diet-Soda-Patch-Hoodie.png",
         "alt": "DIET COKE – Patchwork Graphic",
         "name": "Crushed RC Diet Soda Patch Hoodie"
       }
     ],
-    "cutoutImage": "/images/cutouts/diet-coke-patchwork-graphic-oversized-hoodie.png",
+    "cutoutImage": "/images/cutouts/diet-coke-patchwork-graphic-oversized-hoodie.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -1879,25 +1879,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "MASTER YOURSELF BEFORE THE WORLD. More than a graphic, this design reflects the idea of self-control, individuality, and personal growth. The understated typography meets an unconventional illustrated character, creating a distinctive combination of philosophy and artistic expression. OWN YOUR MIND. DEFINE YOUR WORLD.",
     "images": [
       {
-        "local": "/images/products/master-yourself-graphic-oversized-t-shirt-2/img-1.png",
+        "local": "/images/products/master-yourself-graphic-oversized-t-shirt-2/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Moody-Streetwear-Portrait-in-Navy-Graphic-Tee.png",
         "alt": "MASTER YOURSELF – Graphic Oversized T-Shirt",
         "name": "MASTER YOURSELF – Graphic Oversized T-Shirt"
       },
       {
-        "local": "/images/products/master-yourself-graphic-oversized-t-shirt-2/img-2.png",
+        "local": "/images/products/master-yourself-graphic-oversized-t-shirt-2/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Navy-Graphic-T-Shirt-Studio-Portrait.png",
         "alt": "MASTER YOURSELF – Graphic Oversized T-Shirt",
         "name": "MASTER YOURSELF – Graphic Oversized T-Shirt"
       },
       {
-        "local": "/images/products/master-yourself-graphic-oversized-t-shirt-2/img-3.png",
+        "local": "/images/products/master-yourself-graphic-oversized-t-shirt-2/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Urban-Terrace-Navy-Graphic-Portrait.png",
         "alt": "MASTER YOURSELF – Graphic Oversized T-Shirt",
         "name": "MASTER YOURSELF – Graphic Oversized T-Shirt"
       }
     ],
-    "cutoutImage": "/images/cutouts/master-yourself-graphic-oversized-t-shirt-2.png",
+    "cutoutImage": "/images/cutouts/master-yourself-graphic-oversized-t-shirt-2.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -2023,26 +2023,26 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "STRENGTH. HONOR. FEARLESS. A tribute to the warrior mindset. This design represents the courage to stand firm, the discipline to overcome challenges, and the determination to keep moving forward regardless of the obstacles. BUILT BY DISCIPLINE. DEFINED BY COURAGE.",
     "images": [
       {
-        "local": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-1.png",
+        "local": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Warrior-Backprint-Studio-Portrait.png",
         "alt": "WARRIOR – Strength. Honor. Fearless. Oversized T-Shirt",
         "name": "WARRIOR – Strength. Honor. Fearless. Oversized T-Shirt"
       },
       {
-        "local": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-2.png",
+        "local": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/ChatGPT-Image-Oct-30-2026-02_38_10-PM.png",
         "alt": "WARRIOR – Strength. Honor. Fearless.",
         "name": "ChatGPT Image Oct 30, 2026, 02_38_10 PM"
       },
       {
-        "local": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-3.png",
+        "local": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Warrior-Graphic-Streetwear-Portrait.png",
         "alt": "WARRIOR – Strength. Honor. Fearless. Oversized T-Shirt",
         "name": "WARRIOR – Strength. Honor. Fearless. Oversized T-Shirt"
       }
     ],
-    "cutoutImage": "/images/cutouts/warrior-strength-honor-fearless-oversized-t-shirt.png",
-    "backImage": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-1.png",
+    "cutoutImage": "/images/cutouts/warrior-strength-honor-fearless-oversized-t-shirt.webp",
+    "backImage": "/images/products/warrior-strength-honor-fearless-oversized-t-shirt/img-1.webp",
     "hasRealBackView": true,
     "isFeatured": false,
     "isNewArrival": false,
@@ -2167,25 +2167,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "MASTER YOURSELF BEFORE THE WORLD. Inspired by the idea that true strength begins within, this artwork represents discipline, balance, and control over oneself. The meditative figure and bold red backdrop create a powerful contrast between inner stillness and external chaos. CONQUER WITHIN. RULE YOUR WORLD.",
     "images": [
       {
-        "local": "/images/products/the-inner-master-oversized-t-shirt/img-1.png",
+        "local": "/images/products/the-inner-master-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Red-Halo-Streetwear-Shrine.png",
         "alt": "The Inner Master Oversized T-Shirt",
         "name": "The Inner Master Oversized T-Shirt"
       },
       {
-        "local": "/images/products/the-inner-master-oversized-t-shirt/img-2.png",
+        "local": "/images/products/the-inner-master-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/ChatGPT-Image-Oct-30-2026-02_48_18-PM.png",
         "alt": "The Inner Master",
         "name": "ChatGPT Image Oct 30, 2026, 02_48_18 PM"
       },
       {
-        "local": "/images/products/the-inner-master-oversized-t-shirt/img-3.png",
+        "local": "/images/products/the-inner-master-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Master-Yourself_-Studio-Reading-Portrait.png",
         "alt": "The Inner Master Oversized T-Shirt",
         "name": "The Inner Master Oversized T-Shirt"
       }
     ],
-    "cutoutImage": "/images/cutouts/the-inner-master-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/the-inner-master-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -2303,26 +2303,26 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "KARMA IS LIKE 69: YOU GET WHAT YOU GIVE. A witty play on reciprocity, presented through bold typography and a clean oversized silhouette. Made for those who appreciate streetwear with a little humour and attitude. GIVE ENERGY. GET ENERGY.",
     "images": [
       {
-        "local": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-1.png",
+        "local": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Minimal-Studio-Streetwear-Portrait-1.png",
         "alt": "Karma Is Like 69 Oversized T-Shirt",
         "name": "Karma Is Like 69 Oversized T-Shirt"
       },
       {
-        "local": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.png",
+        "local": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Cool-Streetwear-Back-Print-Portrait.png",
         "alt": "Karma Is Like 69",
         "name": "Cool Streetwear Back-Print Portrait"
       },
       {
-        "local": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-3.png",
+        "local": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Karma-Streetwear-Back-View.png",
         "alt": "Karma Is Like 69",
         "name": "Karma Streetwear Back View"
       }
     ],
-    "cutoutImage": "/images/cutouts/karma-is-like-69-oversized-t-shirt-2.png",
-    "backImage": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.png",
+    "cutoutImage": "/images/cutouts/karma-is-like-69-oversized-t-shirt-2.webp",
+    "backImage": "/images/products/karma-is-like-69-oversized-t-shirt-2/img-2.webp",
     "hasRealBackView": true,
     "isFeatured": true,
     "isNewArrival": false,
@@ -2439,31 +2439,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "DIVINE FURY — raw emotion, untamed expression. The dramatic illustration captures an intense moment of performance, while the acid-wash texture reinforces the artwork’s gritty, vintage character. Designed for those who prefer streetwear with a bold visual identity. RAW EXPRESSION. UNLEASHED ENERGY.",
     "images": [
       {
-        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-1.png",
+        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Moody-Devine-Fury-Studio-Portrait.png",
         "alt": "Divine Fury Acid-Wash Oversized T-Shirt",
         "name": "Divine Fury Acid-Wash Oversized T-Shirt"
       },
       {
-        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-2.png",
+        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Devine-Fury-Streetwear-Portrait.png",
         "alt": "Divine Fury Acid-Wash",
         "name": "Devine Fury Streetwear Portrait"
       },
       {
-        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-3.png",
+        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Rugged-Temple-Streetwear-Portrait.png",
         "alt": "Divine Fury Acid-Wash Oversized T-Shirt",
         "name": "Divine Fury Acid-Wash Oversized T-Shirt"
       },
       {
-        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-4.png",
+        "local": "/images/products/divine-fury-acid-wash-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Devine-Fury-Urban-Streetwear-Portrait.png",
         "alt": "Divine Fury Acid-Wash",
         "name": "Devine Fury Urban Streetwear Portrait"
       }
     ],
-    "cutoutImage": "/images/cutouts/divine-fury-acid-wash-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/divine-fury-acid-wash-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -2578,49 +2578,49 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "मिर्जापुर— EVERY CHARACTER HAS A STORY. Inspired by the visual language of cinema, this design combines bold personalities, expressive illustrations, and Hindi typography into one statement piece. Each character adds a different attitude, creating a composition that celebrates individuality and storytelling. DIFFERENT CHARACTERS. ONE SERIES.",
     "images": [
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-1.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Cinematic-Portrait-in-Graphic-Tee.png",
         "alt": "Mirzapur T shirt",
         "name": "मिर्जापुर Graphic Oversized T-Shirt"
       },
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-2.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Stylish-Portrait-in-Graphic-Tee.png",
         "alt": "मिर्जापुर (Mirzapur) Graphic",
         "name": "Stylish Portrait in Graphic Tee"
       },
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-3.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Gritty-Charpai-Portrait-in-Mirzapur-Style.png",
         "alt": "मिर्जापुर (Mirzapur) Graphic",
         "name": "Gritty Charpai Portrait in Mirzapur Style"
       },
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-4.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Cinematic-Underworld-Walk-in-Mirzapur.png",
         "alt": "मिर्जापुर (Mirzapur) Graphic",
         "name": "Cinematic Underworld Walk in Mirzapur"
       },
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-5.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Cinematic-Ghat-Streetwear-Portrait.png",
         "alt": "मिर्जापुर (Mirzapur) Graphic",
         "name": "Cinematic Ghat Streetwear Portrait"
       },
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-6.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Cinematic-Mirzapur-Inspired-Graphic-Tee-Portrait.png",
         "alt": "मिर्जापुर (Mirzapur) Graphic",
         "name": "Cinematic Mirzapur-Inspired Graphic Tee Portrait"
       },
       {
-        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-7.png",
+        "local": "/images/products/mirzapur-graphic-oversized-t-shirt/img-7.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/10/Vintage-Indian-Alley-Fashion-Scene.png",
         "alt": "मिर्जापुर (Mirzapur) Graphic",
         "name": "Vintage Indian Alley Fashion Scene"
       }
     ],
-    "cutoutImage": "/images/cutouts/mirzapur-graphic-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/mirzapur-graphic-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -2745,25 +2745,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/f1-racing-oversized-t-shirt-copy/img-1.png",
+        "local": "/images/products/f1-racing-oversized-t-shirt-copy/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/Pit-Lane-Racing-Style-Portrait.png",
         "alt": "F1 Racing Oversized T-Shirt®",
         "name": "Pit Lane Racing Style Portrait"
       },
       {
-        "local": "/images/products/f1-racing-oversized-t-shirt-copy/img-2.png",
+        "local": "/images/products/f1-racing-oversized-t-shirt-copy/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/F1-Pit-Lane-Portrait.png",
         "alt": "F1 Racing",
         "name": "F1 Pit Lane Portrait"
       },
       {
-        "local": "/images/products/f1-racing-oversized-t-shirt-copy/img-3.png",
+        "local": "/images/products/f1-racing-oversized-t-shirt-copy/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/Red-Bull-Racing-Pit-Lane-Apparel-Shoot.png",
         "alt": "F1 Racing",
         "name": "Red Bull Racing Pit Lane Apparel Shoot"
       }
     ],
-    "cutoutImage": "/images/cutouts/f1-racing-oversized-t-shirt-copy.png",
+    "cutoutImage": "/images/cutouts/f1-racing-oversized-t-shirt-copy.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -2885,31 +2885,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "DESI— the expression of movement, rhythm, and emotion. Traditional-inspired typography meets a modern oversized silhouette, creating a piece that feels rooted in Indian visual culture while made for everyday streetwear. A clean cultural statement piece that brings Indian heritage into a contemporary streetwear silhouette . The white oversized T-shirt features the Hindi word “DESI” prominently across the chest, treated with a rich earthy pattern that gives the typography a handcrafted, traditional character. The warm maroon, brown, and golden tones of the graphic create a striking contrast against the crisp white base, while the minimal placement keeps the design refined rather than overwhelming. The relaxed oversized fit and wide sleeves complete its modern, effortless look.",
     "images": [
       {
-        "local": "/images/products/desi-oversized-t-shirt/img-1.png",
+        "local": "/images/products/desi-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-28-2026-05_24_49-PM.png",
         "alt": "DESI",
         "name": "ChatGPT Image Sep 28, 2026, 05_24_49 PM"
       },
       {
-        "local": "/images/products/desi-oversized-t-shirt/img-2.png",
+        "local": "/images/products/desi-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-28-2026-05_34_12-PM.png",
         "alt": "DESI",
         "name": "ChatGPT Image Sep 28, 2026, 05_34_12 PM"
       },
       {
-        "local": "/images/products/desi-oversized-t-shirt/img-3.png",
+        "local": "/images/products/desi-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-28-2026-05_35_35-PM.png",
         "alt": "DESI",
         "name": "ChatGPT Image Sep 28, 2026, 05_35_35 PM"
       },
       {
-        "local": "/images/products/desi-oversized-t-shirt/img-4.png",
+        "local": "/images/products/desi-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-28-2026-05_21_56-PM.png",
         "alt": "DESI",
         "name": "ChatGPT Image Sep 28, 2026, 05_21_56 PM"
       }
     ],
-    "cutoutImage": "/images/cutouts/desi-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/desi-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -3020,37 +3020,37 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "SERIES in a bold varsity-inspired typeface gives this otherwise minimal tee its identity. The textured red lettering adds a vintage collegiate feel while keeping the design versatile enough for everyday streetwear. SIMPLE. BOLD. SERIES.",
     "images": [
       {
-        "local": "/images/products/series-varsity-oversized-t-shirt/img-1.jpg",
+        "local": "/images/products/series-varsity-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/600x800.jpg",
         "alt": "SERIES Varsity",
         "name": "600&#215;800"
       },
       {
-        "local": "/images/products/series-varsity-oversized-t-shirt/img-2.png",
+        "local": "/images/products/series-varsity-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-25-2026-01_39_03-PM.png",
         "alt": "SERIES Varsity",
         "name": "ChatGPT Image Sep 25, 2026, 01_39_03 PM"
       },
       {
-        "local": "/images/products/series-varsity-oversized-t-shirt/img-3.png",
+        "local": "/images/products/series-varsity-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-25-2026-01_48_23-PM.png",
         "alt": "SERIES Varsity",
         "name": "ChatGPT Image Sep 25, 2026, 01_48_23 PM"
       },
       {
-        "local": "/images/products/series-varsity-oversized-t-shirt/img-4.png",
+        "local": "/images/products/series-varsity-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-25-2026-01_48_08-PM.png",
         "alt": "SERIES Varsity",
         "name": "ChatGPT Image Sep 25, 2026, 01_48_08 PM"
       },
       {
-        "local": "/images/products/series-varsity-oversized-t-shirt/img-5.png",
+        "local": "/images/products/series-varsity-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-25-2026-01_47_57-PM.png",
         "alt": "SERIES Varsity",
         "name": "ChatGPT Image Sep 25, 2026, 01_47_57 PM"
       }
     ],
-    "cutoutImage": "/images/cutouts/series-varsity-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/series-varsity-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -3163,25 +3163,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "A striking fusion of mystery, power, and mythology . The intertwined snakes frame the face while the intense eyes create a sense of hypnotic energy, giving the piece a dark yet sophisticated character. MYSTERY. POWER. UNLEASHED.",
     "images": [
       {
-        "local": "/images/products/eww-people-cropped-t-shirt-copy/img-1.png",
+        "local": "/images/products/eww-people-cropped-t-shirt-copy/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-7-2026-07_15_00-PM.png",
         "alt": "Medusa Cropped T-shirt",
         "name": "ChatGPT Image Sep 7, 2026, 07_15_00 PM"
       },
       {
-        "local": "/images/products/eww-people-cropped-t-shirt-copy/img-2.png",
+        "local": "/images/products/eww-people-cropped-t-shirt-copy/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-7-2026-07_15_05-PM.png",
         "alt": "Medusa Cropped T-shirt",
         "name": "ChatGPT Image Sep 7, 2026, 07_15_05 PM"
       },
       {
-        "local": "/images/products/eww-people-cropped-t-shirt-copy/img-3.png",
+        "local": "/images/products/eww-people-cropped-t-shirt-copy/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-7-2026-07_15_09-PM.png",
         "alt": "Medusa Cropped T-shirt",
         "name": "ChatGPT Image Sep 7, 2026, 07_15_09 PM"
       }
     ],
-    "cutoutImage": "/images/cutouts/eww-people-cropped-t-shirt-copy.png",
+    "cutoutImage": "/images/cutouts/eww-people-cropped-t-shirt-copy.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -3295,43 +3295,43 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "The bold “संगीतकार” typography gives the design a clear cultural identity, while the illustrated border adds a traditional visual reference around the sleeves and hem. The cream-and-black combination keeps the overall look understated and contemporary. Rooted in tradition, made for now.",
     "images": [
       {
-        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-1.png",
+        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/IMG_4088.png",
         "alt": "”संगीतkaar” Heritage",
         "name": "IMG_4088"
       },
       {
-        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-2.png",
+        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/IMG_4090.png",
         "alt": "”संगीतkaar” Heritage",
         "name": "IMG_4090"
       },
       {
-        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-3.png",
+        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/IMG_4086.png",
         "alt": "”संगीतkaar” Heritage",
         "name": "IMG_4086"
       },
       {
-        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-4.png",
+        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/IMG_4085.png",
         "alt": "”संगीतkaar” Heritage",
         "name": "IMG_4085"
       },
       {
-        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-5.png",
+        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/IMG_4093.png",
         "alt": "”संगीतkaar” Heritage",
         "name": "IMG_4093"
       },
       {
-        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-6.png",
+        "local": "/images/products/sangeetkar-heritage-oversized-t-shirt/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/IMG_4099.png",
         "alt": "”संगीतkaar” Heritage",
         "name": "IMG_4099"
       }
     ],
-    "cutoutImage": "/images/cutouts/sangeetkar-heritage-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/sangeetkar-heritage-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -3438,25 +3438,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "The graphic pairs the words “DEVINE FURY” with an expressive black-and-white portrait, creating a strong contrast between typography and imagery. The oversized lower-front artwork gives the T-shirt its defining visual character without overwhelming the clean black base. Quietly bold, unmistakably rebellious.",
     "images": [
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt-3/img-1.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt-3/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/devine-feury-2.png",
         "alt": "Devine Fury",
         "name": "devine feury (2)"
       },
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt-3/img-2.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt-3/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/devine-feury-1.png",
         "alt": "Devine Fury",
         "name": "devine feury (1)"
       },
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt-3/img-3.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt-3/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/devine-feury-3.png",
         "alt": "Devine Fury",
         "name": "devine feury (3)"
       }
     ],
-    "cutoutImage": "/images/cutouts/devine-fury-oversized-t-shirt-3.png",
+    "cutoutImage": "/images/cutouts/devine-fury-oversized-t-shirt-3.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -3565,31 +3565,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "The phrase “पवित्र पापी” creates a deliberate contradiction, translating to “Holy Sinner.” The classical portrait is disrupted by the vivid lips detail and bold hand gestures, giving the artwork an irreverent, contemporary edge. Holy by name, rebellious by nature.",
     "images": [
       {
-        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-1.png",
+        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/papi-3-3.png",
         "alt": "Pavitra Paapi",
         "name": "papi 3 (3)"
       },
       {
-        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-2.png",
+        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/papi-3-2.png",
         "alt": "Pavitra Paapi",
         "name": "papi 3 (2)"
       },
       {
-        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-3.png",
+        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/papi-3-1.png",
         "alt": "Pavitra Paapi",
         "name": "papi 3 (1)"
       },
       {
-        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-4.png",
+        "local": "/images/products/pavitra-paapi-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/papi-3-4-1.png",
         "alt": "Pavitra Paapi",
         "name": "papi 3 (4)"
       }
     ],
-    "cutoutImage": "/images/cutouts/pavitra-paapi-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/pavitra-paapi-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -3696,31 +3696,31 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "The artwork presents a seated, meditative figure surrounded by multiple arms and skulls, creating a surreal visual around the idea of mastering the inner voice. The phrase “Master The voide” anchors the graphic with a direct, introspective message. Master the mind. Own the voide.",
     "images": [
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt/img-1.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/voide-1-1.png",
         "alt": "Master The Voide",
         "name": "voide 1 (1)"
       },
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt/img-2.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/voide-1-4.png",
         "alt": "Master The Voide",
         "name": "voide 1 (4)"
       },
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt/img-3.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/voide-1-3.png",
         "alt": "Master The Voide",
         "name": "voide 1 (3)"
       },
       {
-        "local": "/images/products/devine-fury-oversized-t-shirt/img-4.png",
+        "local": "/images/products/devine-fury-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/voide-1-2.png",
         "alt": "Master The Voide",
         "name": "voide 1 (2)"
       }
     ],
-    "cutoutImage": "/images/cutouts/devine-fury-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/devine-fury-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -3831,55 +3831,55 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "I FLIRT AS A JOKE AND PANIC WHEN IT WORKS A simple graphic with a very specific kind of chaos— confident enough to flirt, awkward enough to regret it.",
     "images": [
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-1.jpg",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/design_04_fullframe_600x800_300dpi.jpg",
         "alt": "I Flirt as a Joke",
         "name": "design_04_fullframe_600x800_300dpi"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-2.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/6-2.png",
         "alt": "I Flirt as a Joke",
         "name": "6"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-3.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/5-2.png",
         "alt": "I Flirt as a Joke",
         "name": "5"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-4.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/4-2.png",
         "alt": "I Flirt as a Joke",
         "name": "4"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-5.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/3-2.png",
         "alt": "I Flirt as a Joke",
         "name": "3"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-6.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/2-2.png",
         "alt": "I Flirt as a Joke",
         "name": "2"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-7.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-7.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/1-2.png",
         "alt": "I Flirt as a Joke",
         "name": "1"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-8.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt-2/img-8.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/7-2.png",
         "alt": "I Flirt as a Joke",
         "name": "7"
       }
     ],
-    "cutoutImage": "/images/cutouts/i-flirt-as-a-joke-oversized-t-shirt-2.png",
+    "cutoutImage": "/images/cutouts/i-flirt-as-a-joke-oversized-t-shirt-2.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -3986,55 +3986,55 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "I FLIRT AS A JOKE AND PANIC WHEN IT WORKS A witty, relatable graphic that turns an awkward romantic moment into a clean streetwear statement. Low effort. High relatability.",
     "images": [
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-1.jpg",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/design_03_fullframe_600x800_300dpi.jpg",
         "alt": "I Flirt as a Joke",
         "name": "design_03_fullframe_600x800_300dpi"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-2.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/7-1.png",
         "alt": "I Flirt as a Joke",
         "name": "7"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-3.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/6-1.png",
         "alt": "I Flirt as a Joke",
         "name": "6"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-4.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/5-1.png",
         "alt": "I Flirt as a Joke",
         "name": "5"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-5.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/4-1.png",
         "alt": "I Flirt as a Joke",
         "name": "4"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-6.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/3-1.png",
         "alt": "I Flirt as a Joke",
         "name": "3"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-7.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-7.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/2-1.png",
         "alt": "I Flirt as a Joke",
         "name": "2"
       },
       {
-        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-8.png",
+        "local": "/images/products/i-flirt-as-a-joke-oversized-t-shirt/img-8.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/1-1.png",
         "alt": "I Flirt as a Joke",
         "name": "1"
       }
     ],
-    "cutoutImage": "/images/cutouts/i-flirt-as-a-joke-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/i-flirt-as-a-joke-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -4145,55 +4145,55 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "PLAY FOOTBALL DATE FOOTBALLER SUPPORT ARGENTINA A graphic-driven T-shirt for people who don’t just watch football—they live the culture around it . Bold color. Oversized fit. Football energy.",
     "images": [
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-1.jpg",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/design_06_fullframe_600x800_300dpi.jpg",
         "alt": "Footballer Argentina",
         "name": "design_06_fullframe_600x800_300dpi"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-2.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/05.png",
         "alt": "Footballer Argentina",
         "name": "05"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-3.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/04.png",
         "alt": "Footballer Argentina",
         "name": "04"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-4.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/03.png",
         "alt": "Footballer Argentina",
         "name": "03"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-5.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/02-1.png",
         "alt": "Footballer Argentina",
         "name": "02"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-6.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/01-1.png",
         "alt": "Footballer Argentina",
         "name": "01"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-7.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-7.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/07.png",
         "alt": "Footballer Argentina",
         "name": "07"
       },
       {
-        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-8.png",
+        "local": "/images/products/footballer-argentina-oversized-t-shirt/img-8.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/06.png",
         "alt": "Footballer Argentina",
         "name": "06"
       }
     ],
-    "cutoutImage": "/images/cutouts/footballer-argentina-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/footballer-argentina-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -4306,38 +4306,38 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "ERROR 404 LOVE NOT FOUND A playful combination of digital culture, dry humor, and relationship irony , designed to look like a system notification translated into streetwear. Currently busy looking for money, not love.",
     "images": [
       {
-        "local": "/images/products/error-404-oversized-t-shirt-2/img-1.png",
+        "local": "/images/products/error-404-oversized-t-shirt-2/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/02.png",
         "alt": "Error 404",
         "name": "02"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt-2/img-2.png",
+        "local": "/images/products/error-404-oversized-t-shirt-2/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/01.png",
         "alt": "Error 404",
         "name": "01"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt-2/img-3.png",
+        "local": "/images/products/error-404-oversized-t-shirt-2/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Jul-21-2026-05_54_41-PM.png",
         "alt": "Error 404",
         "name": "ChatGPT Image Jul 21, 2026, 05_54_41 PM"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt-2/img-4.png",
+        "local": "/images/products/error-404-oversized-t-shirt-2/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Jul-21-2026-05_23_53-PM.png",
         "alt": "Error 404",
         "name": "ChatGPT Image Jul 21, 2026, 05_23_53 PM"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt-2/img-5.png",
+        "local": "/images/products/error-404-oversized-t-shirt-2/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Jul-21-2026-05_22_34-PM.png",
         "alt": "Error 404",
         "name": "ChatGPT Image Jul 21, 2026, 05_22_34 PM"
       }
     ],
-    "cutoutImage": "/images/cutouts/error-404-oversized-t-shirt-2.png",
-    "backImage": "/images/products/error-404-oversized-t-shirt-2/img-1.png",
+    "cutoutImage": "/images/cutouts/error-404-oversized-t-shirt-2.webp",
+    "backImage": "/images/products/error-404-oversized-t-shirt-2/img-1.webp",
     "hasRealBackView": true,
     "isFeatured": true,
     "isNewArrival": false,
@@ -4447,55 +4447,55 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": "PLAY FOOTBALL DATE FOOTBALLER SUPPORT ARGENTINA A graphic-driven T-shirt for people who don’t just watch football—they live the culture around it . Bold color. Oversized fit. Football energy.",
     "images": [
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-1.jpg",
+        "local": "/images/products/error-404-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/design_02_fullframe_600x800_300dpi.jpg",
         "alt": "Footballer Argentina",
         "name": "design_02_fullframe_600x800_300dpi"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-2.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/1.png",
         "alt": "Footballer Argentina",
         "name": "1"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-3.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/7.png",
         "alt": "Footballer Argentina",
         "name": "7"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-4.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/6.png",
         "alt": "Footballer Argentina",
         "name": "6"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-5.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/5.png",
         "alt": "Footballer Argentina",
         "name": "5"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-6.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/4.png",
         "alt": "Footballer Argentina",
         "name": "4"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-7.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-7.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/3.png",
         "alt": "Footballer Argentina",
         "name": "3"
       },
       {
-        "local": "/images/products/error-404-oversized-t-shirt/img-8.png",
+        "local": "/images/products/error-404-oversized-t-shirt/img-8.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/2.png",
         "alt": "Footballer Argentina",
         "name": "2"
       }
     ],
-    "cutoutImage": "/images/cutouts/error-404-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/error-404-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -4600,26 +4600,26 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/karma-is-like-69-oversized-t-shirt/img-1.png",
+        "local": "/images/products/karma-is-like-69-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/Untitled-1.png",
         "alt": "Karma Is Like 69",
         "name": "Untitled-1"
       },
       {
-        "local": "/images/products/karma-is-like-69-oversized-t-shirt/img-2.png",
+        "local": "/images/products/karma-is-like-69-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Jul-21-2026-05_10_06-PM.png",
         "alt": "Karma Is Like 69",
         "name": "ChatGPT Image Jul 21, 2026, 05_10_06 PM"
       },
       {
-        "local": "/images/products/karma-is-like-69-oversized-t-shirt/img-3.png",
+        "local": "/images/products/karma-is-like-69-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/09/ChatGPT-Image-Jul-21-2026-05_13_05-PM.png",
         "alt": "Karma Is Like 69",
         "name": "ChatGPT Image Jul 21, 2026, 05_13_05 PM"
       }
     ],
-    "cutoutImage": "/images/cutouts/karma-is-like-69-oversized-t-shirt.png",
-    "backImage": "/images/products/karma-is-like-69-oversized-t-shirt/img-1.png",
+    "cutoutImage": "/images/cutouts/karma-is-like-69-oversized-t-shirt.webp",
+    "backImage": "/images/products/karma-is-like-69-oversized-t-shirt/img-1.webp",
     "hasRealBackView": true,
     "isFeatured": true,
     "isNewArrival": false,
@@ -4715,43 +4715,43 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-1.jpg",
+        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/08/design_01_fullframe_600x800_300dpi.jpg",
         "alt": "Sorry I’m Late, I Saw a Cat",
         "name": "design_01_fullframe_600x800_300dpi"
       },
       {
-        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-2.png",
+        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/07/1.png",
         "alt": "Sorry I’m Late, I Saw a Cat",
         "name": "1"
       },
       {
-        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-3.png",
+        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/07/2.png",
         "alt": "Sorry I’m Late, I Saw a Cat",
         "name": "2"
       },
       {
-        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-4.png",
+        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/07/4.png",
         "alt": "Sorry I’m Late, I Saw a Cat",
         "name": "4"
       },
       {
-        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-5.png",
+        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/07/6.png",
         "alt": "Sorry I’m Late, I Saw a Cat",
         "name": "6"
       },
       {
-        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-6.png",
+        "local": "/images/products/sorry-im-late-i-saw-a-cat-oversized-t-shirt/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/07/3.png",
         "alt": "Sorry I’m Late, I Saw a Cat",
         "name": "3"
       }
     ],
-    "cutoutImage": "/images/cutouts/sorry-im-late-i-saw-a-cat-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/sorry-im-late-i-saw-a-cat-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": true,
@@ -4813,19 +4813,19 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/batman-tactical-blueprint-oversized-t-shirt/img-1.png",
+        "local": "/images/products/batman-tactical-blueprint-oversized-t-shirt/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/Gemini_Generated_Image_10sx5d10sx5d10sx.png",
         "alt": "Batman Tactical Blueprint",
         "name": "Gemini_Generated_Image_10sx5d10sx5d10sx"
       },
       {
-        "local": "/images/products/batman-tactical-blueprint-oversized-t-shirt/img-2.png",
+        "local": "/images/products/batman-tactical-blueprint-oversized-t-shirt/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/Gemini_Generated_Image_7hvbbg7hvbbg7hvb.png",
         "alt": "Batman Tactical Blueprint",
         "name": "Gemini_Generated_Image_7hvbbg7hvbbg7hvb"
       }
     ],
-    "cutoutImage": "/images/cutouts/batman-tactical-blueprint-oversized-t-shirt.png",
+    "cutoutImage": "/images/cutouts/batman-tactical-blueprint-oversized-t-shirt.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -5009,43 +5009,43 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/series/img-1.png",
+        "local": "/images/products/series/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-10_18_53-AM.png",
         "alt": "Series Signature",
         "name": "ChatGPT Image May 12, 2026, 10_18_53 AM"
       },
       {
-        "local": "/images/products/series/img-2.png",
+        "local": "/images/products/series/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-10_10_40-AM.png",
         "alt": "Series Signature",
         "name": "ChatGPT Image May 12, 2026, 10_10_40 AM"
       },
       {
-        "local": "/images/products/series/img-3.png",
+        "local": "/images/products/series/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-10_12_35-AM.png",
         "alt": "Series Signature",
         "name": "ChatGPT Image May 12, 2026, 10_12_35 AM"
       },
       {
-        "local": "/images/products/series/img-4.png",
+        "local": "/images/products/series/img-4.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-10_14_20-AM.png",
         "alt": "Series Signature",
         "name": "ChatGPT Image May 12, 2026, 10_14_20 AM"
       },
       {
-        "local": "/images/products/series/img-5.png",
+        "local": "/images/products/series/img-5.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-10_22_14-AM.png",
         "alt": "Series Signature",
         "name": "ChatGPT Image May 12, 2026, 10_22_14 AM"
       },
       {
-        "local": "/images/products/series/img-6.png",
+        "local": "/images/products/series/img-6.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-May-12-2026-10_27_46-AM.png",
         "alt": "Series Signature",
         "name": "ChatGPT Image May 12, 2026, 10_27_46 AM"
       }
     ],
-    "cutoutImage": "/images/cutouts/series.png",
+    "cutoutImage": "/images/cutouts/series.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,
@@ -5107,25 +5107,25 @@ const RAW_CATALOG_PRODUCTS: Product[] = [
     "designStatement": null,
     "images": [
       {
-        "local": "/images/products/just-kiss/img-1.png",
+        "local": "/images/products/just-kiss/img-1.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-Sep-28-2026-04_48_38-PM.png",
         "alt": "Kiss First Streetwear Tee",
         "name": "ChatGPT Image Sep 28, 2026, 04_48_38 PM"
       },
       {
-        "local": "/images/products/just-kiss/img-2.png",
+        "local": "/images/products/just-kiss/img-2.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-Sep-28-2026-04_48_15-PM.png",
         "alt": "Kiss First Streetwear Tee",
         "name": "ChatGPT Image Sep 28, 2026, 04_48_15 PM"
       },
       {
-        "local": "/images/products/just-kiss/img-3.png",
+        "local": "/images/products/just-kiss/img-3.webp",
         "remote": "https://seriesclothing.com/wp-content/uploads/2026/05/ChatGPT-Image-Sep-28-2026-05_09_01-PM.png",
         "alt": "Kiss First Streetwear Tee",
         "name": "ChatGPT Image Sep 28, 2026, 05_09_01 PM"
       }
     ],
-    "cutoutImage": "/images/cutouts/just-kiss.png",
+    "cutoutImage": "/images/cutouts/just-kiss.webp",
     "backImage": null,
     "hasRealBackView": false,
     "isFeatured": false,

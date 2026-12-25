@@ -79,7 +79,6 @@ export default function ProductPageClient({ product }: { product: Product }) {
             </div>
 
             <Canvas
-              shadows
               dpr={[1, 1.5]}
               camera={{ position: [0, 0, 3.9], fov: 32 }}
               gl={{ alpha: true, antialias: true }}
